@@ -745,7 +745,7 @@ var TITLES=['Recognizing when stress is building','Working with rising stress','
  'Recognizing when I need recovery','Understanding what helps me recover','Working with lingering stress','Recovering after a setback','Balancing recovery with responsibility','Recognizing when I need support','My personal recovery plan',
  'Recognizing what a situation requires','Responding under time pressure','Navigating interpersonal challenges','Responding when plans change','Making decisions under pressure','Recovering and re-engaging','Applying CALM across multiple challenges','My personal resilience strategy','My resilience practice going forward'];
 /* The 4 phases (curriculum section 2). days = how many days the phase holds. */
-var PHASES=[{name:'Regulate',short:'Regulate',days:7,line:'Can I recognize what is happening and shift my response?'},
+var PHASES=[{name:'Regulate',short:'Regulate',days:7,line:'Can I recognize what\'s happening and shift my response?'},
  {name:'Reframe',short:'Reframe',days:7,line:'Can I consider another way to understand this situation?'},
  {name:'Recover',short:'Recover',days:7,line:'Can I recognize what I need to recover and move forward?'},
  {name:'Respond',short:'Respond',days:9,line:'Can I choose my next action intentionally, even under pressure?'}];
@@ -850,7 +850,7 @@ function wireScale(el,api,key,after){var box=el.querySelector('.rs-scale'),bs=bo
   var paint=function(v,fx){bs.forEach(function(b,i){b.classList.toggle('on',i+1===v);b.classList.toggle('under',i+1<v);b.setAttribute('aria-pressed',i+1===v)});
     if(v){word.textContent=WORD[v-1];api.mood((v-1)/4*.8);box.setAttribute('data-ok','');if(fx)api.spark(bs[v-1].querySelector('i'),{n:8,dist:44,colors:COL[v-1]});if(after)after(v)}api.check()};
   bs.forEach(function(b){b.addEventListener('click',function(){var v=+b.dataset.v;api.set(key,v);paint(v,true)})});paint(api.get(key,0),false)}
-var ANS=[['Yes, in the moment','That\'s the practice. Each time you do it in the moment, it gets a little more available.'],
+var ANS=[['Yes, in the moment','That\'s the practice. Each time you do it in the moment, it gets a little easier.'],
          ['Yes, looking back afterward','That counts. Seeing it afterward is how seeing it in the moment starts.'],
          ['Not this time','That\'s fine. Some days the chance doesn\'t come up, or it goes by too fast. Today gives you another way in.']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -862,7 +862,7 @@ function clean(v){if(Array.isArray(v))return v.filter(Boolean).map(String);retur
 /* Days whose Real-World Challenge isn't a 24-hour or week-ahead one set their own playback label through RES.frame(n,{label}). */
 var LABEL={};
 var ANCHOR=[['Pause','Notice that pressure is increasing. Give yourself a moment before automatically responding, when circumstances allow.'],
- ['Assess','Ask what is happening, what this situation requires and what is within your influence.'],
+ ['Assess','Ask what\'s happening, what this situation requires and what\'s within your influence.'],
  ['Adjust','Choose 1 small action that could help you respond more effectively.'],
  ['Check','Notice what happened. Was the adjustment useful, or do you need a different approach?']];
 window.RES={anchor:ANCHOR,
@@ -898,7 +898,7 @@ window.RES={anchor:ANCHOR,
         '<div class="ps-take rise" style="margin-top:22px"></div></div>',
       enter:function(el,api){var a=api.get('s'+n+'.apply');if(a)el.querySelector('.ps-take').innerHTML='<p class="soft">'+(LABEL[n]||(n===7||n===14||n===21||n===29||n===30?'Your challenge for the week ahead:':'Your challenge for the next 24 hours:'))+'</p><p class="rs-say">'+esc(a)+'</p>'}},
      {id:'out',stage:'Check out',hint:'Choose 1 to 5',go:'Finish day',
-      html:'<div class="txt"><h2 class="rise">After today\'s practice</h2><p class="lead rise">What is your current state now?</p>'+
+      html:'<div class="txt"><h2 class="rise">After today\'s practice</h2><p class="lead rise">What\'s your current state now?</p>'+
         '<div class="rise">'+scale()+'</div><p class="soft ps-note" aria-live="polite" style="min-height:3.4em"></p></div>',
       enter:function(el,api){var nt=el.querySelector('.ps-note');
         wireScale(el,api,'fr.out'+n,function(v){var a=api.get('fr.in'+n,0);
@@ -1165,7 +1165,7 @@ var PICK={physical:['Tense shoulders, jaw or neck','Changes in breathing','Restl
  cognitive:['Racing thoughts','Difficulty concentrating','Going over the same problem','Jumping to negative conclusions'],
  behavioral:['Rushing through tasks','Withdrawing from others','Avoiding responsibilities','Becoming more reactive']};
 var SIT=['My schedule changed unexpectedly','I had several deadlines approaching','I was having a difficult conversation','I was trying to manage too many responsibilities at once'];
-var ADJ=['slow down and identify my immediate priority','pause and check what is happening','take a moment before responding'];
+var ADJ=['slow down and identify my immediate priority','pause and check what\'s happening','take a moment before responding'];
 /* Which area a Practice or Reset signal most likely belongs to, so the person's own words land first in the right group. */
 function areaOf(s){s=String(s||'').toLowerCase();
   if(/shoulder|jaw|neck|breath|tense|tension|restless|tired|energy|fatigue|fidget/.test(s))return 'physical';
@@ -1200,7 +1200,7 @@ CALM.module({id:'s1',n:1,title:RES.titles[0],minutes:10,
      var paint=function(fx){ps.forEach(function(p,i){p.classList.toggle('on',i<=n);p.classList.toggle('now',i===n)});
        var hot=DAY.slice(1,n+1).map(function(d){return d[1]}).filter(Boolean);R.light(fig,hot,'hot');R.light(fig,[], 'on');
        api.mood(Math.min(.7,n*.16));
-       if(n>=DAY.length-1){btn.hidden=true;gate.setAttribute('data-ok','');end.textContent='By the afternoon, you may notice that you\'re more impatient, distracted or physically tense. None of the events seemed especially significant on its own, but together they changed how you\'re experiencing the day.';if(fx)api.spark(ps[n].querySelector('i'),{n:8,dist:40,colors:['#F1B434','#E06287']})}
+       if(n>=DAY.length-1){btn.hidden=true;gate.setAttribute('data-ok','');end.textContent='By the afternoon, you may notice that you\'re more impatient, distracted or physically tense. None of the events seemed especially significant on its own, but together they\'ve changed how you\'re experiencing the day.';if(fx)api.spark(ps[n].querySelector('i'),{n:8,dist:40,colors:['#F1B434','#E06287']})}
        api.check()};
      btn.addEventListener('click',function(){if(n<DAY.length-1){n++;api.set('s1.daystep',n);paint(true)}});
      paint(false);api.onLeave(function(){api.mood(0)})}},
@@ -1260,7 +1260,7 @@ CALM.module({id:'s1',n:1,title:RES.titles[0],minutes:10,
      paint()}},
 
   /* ---------- Practice step 3: the earliest signal ---------- */
-  {id:'first',stage:'Practice',cls:'top',hint:'Choose the signal that tends to show up first, or write one',
+  {id:'first',stage:'Practice',cls:'top',hint:'Choose the signal that tends to show up first, or write your own',
    get html(){var list=picked(CALM.get);if(!list.length)list=uniq(R.priorSignals(3).map(low));var show=list.slice(0,5);
      return '<div class="s1-lay af"><div class="hd">'+R.rail([['Recall'],['Signals'],['Earliest'],['Need']],{cur:2})+'<h2 class="rise">Your earliest signal</h2>'+
      '<p class="lead rise">Look across your answers. Which change tends to show up first?</p>'+
@@ -1335,7 +1335,7 @@ var css=`
 `;
 var R=RES,esc=R.esc,low=R.low,cap=R.cap,vp=R.vp,uniq=R.uniq,arr=R.arr;
 /* The doc's 5 ways to work with a challenging moment (LEARN), each with its examples. */
-var WAYS=[{name:'Adjust the situation',short:'Adjust the situation',c:'#407EC9',line:'Change something about what is happening.',ex:['Break a large task into smaller steps','Clarify what needs to happen first','Ask someone to help','Change an unrealistic deadline when possible'],tbl:'Clarify the next priority',cat:'Change the situation'},
+var WAYS=[{name:'Adjust the situation',short:'Adjust the situation',c:'#407EC9',line:'Change something about what\'s happening.',ex:['Break a large task into smaller steps','Clarify what needs to happen first','Ask someone to help','Change an unrealistic deadline when possible'],tbl:'Clarify the next priority',cat:'Change the situation'},
  {name:'Shift your attention',short:'Shift attention',c:'#6DCDB8',line:'Choose what deserves your attention right now.',ex:['Focus on the next task rather than the entire workload','Step away from an unproductive distraction','Bring your attention back to the conversation in front of you'],tbl:'Focus on 1 task at a time',cat:'Shift attention'},
  {name:'Reconsider your perspective',short:'Reconsider perspective',c:'#8BD3E6',line:'Explore whether there\'s another reasonable way to interpret the situation.',ex:['Replace "I have to figure everything out right now" with "I can start with what I know"','Replace "This is going terribly" with "This is difficult, but I can identify my next step"','Separate what you know from what you\'re assuming'],tbl:'Separate facts from assumptions',cat:'Reconsider perspective'},
  {name:'Adjust your response',short:'Adjust my response',c:'#F1B434',line:'Choose how you want to act, even if the emotion itself hasn\'t changed.',ex:['Wait before sending a frustrated message','Speak more slowly','Take a brief pause before answering','Explain what you need rather than reacting immediately'],tbl:'Pause before replying',cat:'Adjust my response'},
@@ -1345,7 +1345,7 @@ var SIT=['I was running behind schedule','I received unexpected feedback','I had
 var NEED=['More clarity','A moment to think','Help from someone else','A different priority','A more thoughtful response'];
 function rail(i){return R.rail(STEPS,{cur:i})}
 /* sample adjustments for a chosen way: the doc's table example first, then its Learn examples (first person) */
-function adjFor(i){var w=WAYS[i];if(!w)return [];return uniq([w.tbl].concat(w.ex.filter(function(x){return x.indexOf('"')<0}).map(function(x){return x.replace(/\byou\'re\b/g,'I\'m').replace(/\byou\b/g,'I').replace(/\byour\b/g,'my')})))}
+function adjFor(i){var w=WAYS[i];if(!w)return [];return uniq([w.tbl].concat(w.ex.filter(function(x){return x.indexOf('"')<0}).map(function(x){return x.replace(/\byou\'re\b/g,'I\'m').replace(/\bin front of you\b/g,'in front of me').replace(/\byou\b/g,'I').replace(/\byour\b/g,'my')})))}
 function wayIndex(v){for(var i=0;i<WAYS.length;i++)if(WAYS[i].cat===v)return i;return -1}
 
 CALM.module({id:'s2',n:2,title:RES.titles[1],minutes:10,
@@ -1421,7 +1421,7 @@ CALM.module({id:'s2',n:2,title:RES.titles[1],minutes:10,
   {id:'adjust',stage:'Practice',cls:'top',
    get html(){var ci=wayIndex(CALM.get('s2.category',''));
      return '<div class="rz-lay"><div class="hd">'+rail(2)+'<h2 class="rise">Adjust</h2>'+
-     '<p class="lead rise">Choose 1 possible adjustment. First pick the kind of adjustment, then write the one you could try.</p></div>'+
+     '<p class="lead rise">Choose 1 possible adjustment. First pick the kind of adjustment, then write what you could try.</p></div>'+
      '<div class="ar rise rz-hidem"><div class="s2-five sm" aria-hidden="true">'+WAYS.map(function(w,i){return '<div data-i="'+i+'" class="'+(i===ci?'on':'')+'" style="--h:'+(30+i*8)+'%;--c:'+w.c+'"><i></i><b>'+w.short+'</b></div>'}).join('')+'</div></div>'+
      '<div class="bd rise"><div class="chips" data-chips="s2.category" data-single role="group" aria-label="Kind of adjustment">'+WAYS.map(function(w){return '<button>'+w.cat+'</button>'}).join('')+'</div>'+
      '<div class="s2-adj" style="margin-top:22px">'+R.field('s2.adjust','1 adjustment I could try is',ci>-1?adjFor(ci):WAYS.map(function(w){return w.tbl}),'A small, practical step')+'</div></div></div>'},
@@ -1435,7 +1435,7 @@ CALM.module({id:'s2',n:2,title:RES.titles[1],minutes:10,
   {id:'check',stage:'Practice',cls:'top',
    get html(){var a=vp(CALM.get('s2.adjust',''));
      return '<div class="rz-lay af"><div class="hd">'+rail(3)+'<h2 class="rise">Check</h2>'+
-     '<p class="lead rise">Imagine making '+(a?'that adjustment: <b style="color:#fff;font-weight:500">'+esc(a)+'</b>.':'the adjustment you chose.')+' Ask yourself what might change, what might remain difficult, and whether you\'d need another response or additional support.</p></div>'+
+     '<p class="lead rise">Imagine making '+(a?'that adjustment: <b style="color:#fff;font-weight:500">'+esc(a)+'</b>.':'the adjustment you chose.')+' Ask yourself what might change, what might remain difficult and whether you\'d need another response or additional support.</p></div>'+
      '<div class="ar rise"><div class="s2-path" aria-hidden="true"><div class="s2-step"><i style="width:120px"></i><span>What might change</span></div><div class="s2-step rest"><i style="width:80px"></i><span>What might remain difficult</span></div><div class="s2-step rest"><i style="width:56px"></i><span>Another response or support</span></div></div></div>'+
      '<div class="bd rise">'+R.field('s2.check','How I\'ll know whether it was useful',[],'Optional')+
      '<p class="soft" style="margin-top:20px">Remember, the adjustment doesn\'t have to solve the entire problem. It only needs to be a reasonable next step, and an adjustment that doesn\'t work isn\'t a personal failure.</p></div></div>'},
@@ -1594,7 +1594,7 @@ CALM.module({id:'s3',n:3,title:RES.titles[2],minutes:10,
   {id:'return',stage:'Practice',cls:'top',hint:'Bring your attention back once',
    html:'<div class="rz-lay"><div class="hd">'+rail(3)+'<h2 class="rise">Return</h2>'+
      '<p class="lead rise">Now consider what happens when your attention wanders again. It probably will. Rather than becoming frustrated or judging yourself, practice a simple response.</p></div>'+
-     '<div class="ar rise"><div class="s3-ret"><div class="s3-lane" role="img" aria-label="A mark for your attention, centred on what matters"><span class="mid"></span><span class="dot"></span></div>'+
+     '<div class="ar rise"><div class="s3-ret"><div class="s3-lane" role="img" aria-label="A mark for your attention, centered on what matters"><span class="mid"></span><span class="dot"></span></div>'+
        '<div class="s3-btns"><button type="button" class="btn ghost s3-wander">My attention moved</button><button type="button" class="btn go s3-back" disabled>Bring it back</button></div></div></div>'+
      '<div class="bd rise"><p class="s3-say" aria-live="polite">Tap "My attention moved" whenever you like.</p><div data-req="x" class="s3-ok"></div>'+
      '<p class="soft" style="margin-top:14px">The goal isn\'t to prevent every distraction. It\'s to practice returning.</p></div></div>',
@@ -1614,7 +1614,7 @@ CALM.module({id:'s3',n:3,title:RES.titles[2],minutes:10,
      '<p class="soft rise" style="margin-top:18px">Keep your answers practical. You\'re identifying a way to respond, not creating another expectation to meet perfectly.</p>'+
      R.challenge('Over the next 24 hours, notice 1 moment when your attention keeps getting pulled in different directions. Ask yourself what deserves your attention right now, and bring it back to that. It\'ll probably wander again, and each time it does you can notice it and return without judging yourself. The goal is to practice returning, not to hold perfect focus.')+'</div>',
    enter:function(el,api){
-     var paint=function(){var p=low(api.get('s3.pull','')),r=vp(api.get('s3.redirect',''));
+     var paint=function(){var p=low(api.get('s3.pull','')).replace(/\bhad already happened\b/,'has already happened'),r=vp(api.get('s3.redirect',''));
        api.set('s3.mine',r);
        api.set('s3.apply',(p?'When my attention keeps moving toward '+p:'When my attention keeps pulling away from what matters')+', notice it'+(r?' and try this: '+r+'.':', choose what deserves my attention and bring it back.'))};
      R.fieldWire(el,api,paint);el.addEventListener('input',paint);paint()}}
@@ -1664,7 +1664,7 @@ var css=`
 var R=RES,esc=R.esc,low=R.low,cap=R.cap,vp=R.vp,uniq=R.uniq,arr=R.arr;
 var FAM=[['When someone criticizes your work','You might immediately defend yourself.'],['When a problem appears','You might try to solve everything at once.'],['When a conversation becomes uncomfortable','You might withdraw.'],['When plans change','You might become frustrated and focus on what should have happened instead.']];
 var FEED=['Immediately defend your work','Ask questions to better understand the feedback','Take time to consider what\'s useful','Explain where you disagree','Request clarification before deciding what to do'];
-var STEPS=[['Notice','Recognize your usual reaction.'],['Pause','Create a moment to consider what is happening, when circumstances allow.'],['Consider','Identify another possible response. Ask what the situation requires.'],['Choose','Select the response that seems most useful and appropriate.']];
+var STEPS=[['Notice','Recognize your usual reaction.'],['Pause','Create a moment to consider what\'s happening, when circumstances allow.'],['Consider','Identify another possible response. Ask what the situation requires.'],['Choose','Select the response that seems most useful and appropriate.']];
 var SIT=['Someone disagrees with me','I receive unexpected criticism','A plan changes at the last minute','I make a mistake','Someone doesn\'t follow through on a commitment','I feel pressured to make a quick decision'];
 var USUAL=['Defend myself','Become frustrated','Withdraw','Take control','Rush to find a solution','Avoid the conversation'];
 var PAUSE=['Take a moment before answering','Ask myself what the situation actually requires','Write down my thoughts before sending a message','Give myself time to gather information'];
@@ -1817,7 +1817,7 @@ var ADJ=['Change the order of my priorities','Ask for clarification','Adjust the
 function rail(i){return R.rail(STEPS,{cur:i})}
 
 CALM.module({id:'s5',n:5,title:RES.titles[4],minutes:10,
-  takeaway:'When things don\'t go as planned, I can acknowledge the change, recognize what remains within my influence, and adjust my next step.',
+  takeaway:'When things don\'t go as planned, I can acknowledge the change, recognize what remains within my influence and adjust my next step.',
   carry:'Adapting doesn\'t mean you have to feel positive about a change. Tomorrow you\'ll explore how to stay present during challenging moments, especially when pressure or emotion makes it difficult to stay engaged.',
   sources:[
     'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591-612. https://doi.org/10.1177/1745691613504116',
@@ -1854,7 +1854,7 @@ CALM.module({id:'s5',n:5,title:RES.titles[4],minutes:10,
      var paint=function(){var n=0;el.querySelectorAll('.s5-sort .q').forEach(function(q){var i=+q.dataset.i,g=got[i],r=q.querySelector('.s5-r');
          q.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',g!=null&&+b.dataset.j===g)});
          if(g==null){r.textContent='';return}
-         if(g===SORT[i][1]){n++;q.classList.add('done');r.textContent='Yes, that\'s '+PARTS[g].short.toLowerCase()+'.'}else{q.classList.remove('done');r.textContent='Have another look. Which question does this line answer?'}});
+         if(g===SORT[i][1]){n++;q.classList.add('done');r.textContent='Yes, that\'s '+PARTS[g].short.charAt(0).toLowerCase()+PARTS[g].short.slice(1)+'.'}else{q.classList.remove('done');r.textContent='Have another look. Which question does this line answer?'}});
        cols.forEach(function(c,j){var hit=false;for(var i in got)if(got[i]===j&&SORT[i][1]===j)hit=true;c.classList.toggle('on',hit)});
        if(n===SORT.length)box.setAttribute('data-ok','');api.check()};
      el.querySelectorAll('.s5-sort .q').forEach(function(q){q.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var i=+q.dataset.i,j=+b.dataset.j;got[i]=j;api.set('s5.sorted',got);
@@ -1939,7 +1939,7 @@ var R=RES,esc=R.esc,low=R.low,cap=R.cap,vp=R.vp,uniq=R.uniq,arr=R.arr;
 /* LEARN: you can feel X and still do Y. [feeling, action, region lit gold, region lit teal] */
 var AND=[['frustrated','pay attention to what someone is saying','face','arms'],['nervous','focus on the task in front of you','breath','arms'],['uncertainty','make a thoughtful decision about what to do next','shoulders','legs']];
 var STEPS=[['Notice','Recognize what\'s happening internally. Are you becoming frustrated, distracted, overwhelmed or focused on what might happen next?'],
- ['Orient','Reconnect with the present situation. What is actually happening around you, and what information matters right now?'],
+ ['Orient','Reconnect with the present situation. What\'s actually happening around you, and what information matters right now?'],
  ['Engage','Identify 1 intentional way to participate in the moment. This might mean listening, completing 1 task, asking a question or communicating what you need.'],
  ['Reassess','Check whether your approach is helping. Should you continue, adjust, pause, set a boundary or seek support?']];
 var SIT=['A difficult conversation','A demanding work task','Receiving unexpected feedback','Making a decision with incomplete information','Feeling frustrated when something doesn\'t go as planned'];
@@ -1949,7 +1949,7 @@ var ACT=['Listen before responding','Focus on completing 1 step','Ask for clarif
 function rail(i){return R.rail(STEPS.map(function(s){return [s[0]]}),{cur:i})}
 
 CALM.module({id:'s6',n:6,title:RES.titles[5],minutes:10,
-  takeaway:'I don\'t have to eliminate discomfort to stay present. I can notice what\'s happening, reconnect with the moment, and choose how I want to engage.',
+  takeaway:'I don\'t have to eliminate discomfort to stay present. I can notice what\'s happening, reconnect with the moment and choose how I want to engage.',
   carry:'Staying present doesn\'t mean staying in every situation. It means recognizing what\'s happening and responding intentionally.',
   sources:[
     'Bishop, S. R., Lau, M., Shapiro, S., Carlson, L., Anderson, N. D., Carmody, J., Segal, Z. V., Abbey, S., Speca, M., Velting, D., & Devins, G. (2004). Mindfulness: A proposed operational definition. Clinical Psychology: Science and Practice, 11(3), 230-241. https://doi.org/10.1093/clipsy.bph077',
@@ -1989,7 +1989,7 @@ CALM.module({id:'s6',n:6,title:RES.titles[5],minutes:10,
   /* ---------- Practice step 2: notice ---------- */
   {id:'notice',stage:'Practice',cls:'top',
    html:'<div class="txt">'+rail(0)+'<h2 class="rise">Notice</h2>'+
-     '<p class="lead rise">Imagine yourself in that situation. What might you be thinking, what emotions might show up, and what might you feel an urge to do? Simply recognize the pattern.</p>'+
+     '<p class="lead rise">Imagine yourself in that situation. What might you be thinking, what emotions might show up and what might you feel an urge to do? Simply recognize the pattern.</p>'+
      '<div class="rise" style="margin-top:20px">'+R.field('s6.urge','I might feel an urge to',URGE,'What I might notice in myself')+'</div></div>',
    enter:function(el,api){R.fieldWire(el,api)}},
 
@@ -2011,7 +2011,7 @@ CALM.module({id:'s6',n:6,title:RES.titles[5],minutes:10,
   /* ---------- Practice step 5: reassess ---------- */
   {id:'reassess',stage:'Practice',cls:'top',
    html:'<div class="txt">'+rail(3)+'<h2 class="rise">Reassess</h2>'+
-     '<p class="lead rise">Ask yourself whether staying engaged is helping, whether you need to adjust your approach, or whether a pause, break, boundary or additional support would be more appropriate.</p>'+
+     '<p class="lead rise">Ask yourself whether staying engaged is helping, whether you need to adjust your approach or whether a pause, break, boundary or additional support would be more appropriate.</p>'+
      '<div class="rise" style="margin-top:20px">'+R.field('s6.check','How I\'ll know whether I need to adjust or step away',[],'Optional')+'</div>'+
      '<p class="soft rise" style="margin-top:18px">Staying present doesn\'t mean staying in every situation. It means recognizing what\'s happening and responding intentionally. If a situation involves danger, abuse or pressure to do something harmful, stepping away and getting support comes first.</p></div>',
    enter:function(el,api){R.fieldWire(el,api)}},
@@ -2024,7 +2024,7 @@ CALM.module({id:'s6',n:6,title:RES.titles[5],minutes:10,
      R.challenge('Over the next 24 hours, identify 1 moment when you notice yourself becoming distracted, frustrated, overwhelmed or mentally absorbed in what might happen next. Notice what\'s going on inside you, reconnect with what\'s actually happening around you, choose 1 way to engage and check whether it\'s helping. You don\'t need to do it perfectly, just recognize the moment and experiment with 1 intentional adjustment.')+'</div>',
    enter:function(el,api){
      var paint=function(){var a=vp(api.get('s6.action',''));api.set('s6.mine',a);
-       api.set('s6.apply','When I notice myself becoming distracted, frustrated, overwhelmed or absorbed in what might happen next, reconnect with what\'s actually happening and choose how to engage'+(a?', and try this: '+a+'.':'.'))};
+       api.set('s6.apply','When I notice myself becoming distracted, frustrated, overwhelmed or absorbed in what might happen next, reconnect with what\'s actually happening and choose how to engage'+(a?'. Try this: '+a+'.':'.'))};
      el.addEventListener('input',paint);paint()}}
 
   ],RES.close(6))
@@ -2062,10 +2062,10 @@ var css=`
 .s7-ch p{max-width:none;font-size:17px;line-height:1.45;color:var(--ink2)}
 `;
 var R=RES,esc=R.esc,low=R.low,cap=R.cap,vp=R.vp,uniq=R.uniq,arr=R.arr,G=function(k,f){return CALM.get(k,f)};
-var ABIL=[['Regulate','What is happening, and what adjustment might help? Recognize your stress signals, and consider whether you need to pause, shift your attention, change your approach or adjust the situation.'],
+var ABIL=[['Regulate','What\'s happening, and what adjustment might help? Recognize your stress signals, and consider whether you need to pause, shift your attention, change your approach or adjust the situation.'],
  ['Reframe','Is there another way to understand this situation? Separate what you know from what you\'re assuming, and consider whether another interpretation might be useful.'],
  ['Recover','What do I need to return toward balance? Consider whether you need rest, a break, a change of pace, a supportive conversation or another form of recovery.'],
- ['Respond','What is the most appropriate next step? Choose an action that reflects what the situation requires and what matters to you.']];
+ ['Respond','What\'s the most appropriate next step? Choose an action that reflects what the situation requires and what matters to you.']];
 var AREAS=[{k:'physical',name:'Physical signals',c:'#8BD3E6',ex:'Muscle tension, shallow breathing, restlessness or fatigue',pick:['Muscle tension','Shallow breathing','Restlessness','Fatigue']},
  {k:'emotional',name:'Emotional signals',c:'#6DCDB8',ex:'Frustration, irritability, nervousness, impatience or feeling overwhelmed',pick:['Frustration','Irritability','Nervousness','Impatience','Feeling overwhelmed']},
  {k:'cognitive',name:'Cognitive signals',c:'#F1B434',ex:'Racing thoughts, difficulty concentrating, negative assumptions or going over the same issue',pick:['Racing thoughts','Difficulty concentrating','Negative assumptions','Going over the same issue']},
@@ -2079,7 +2079,7 @@ function signals(){var out=[];AREAS.forEach(function(a){out=out.concat(arr(G('s7
 function sits(){var o=arr(G('s7.sits',[])).slice(),own=String(G('s7.sitsOwn','')).trim();if(own)o.push(own);return uniq(o).map(low)}
 
 CALM.module({id:'s7',n:7,title:RES.titles[6],minutes:10,doneTitle:'Phase 1 complete',
-  takeaway:'I don\'t need 1 perfect strategy for every challenging situation. I can recognize what\'s happening, identify what I need, and choose an adjustment that fits the moment.',
+  takeaway:'I don\'t need 1 perfect strategy for every challenging situation. I can recognize what\'s happening, identify what I need and choose an adjustment that fits the moment.',
   carry:'Your plan is a collection of options, not a checklist, and you can update it as circumstances change. Next comes Reframe: exploring how you understand challenging situations.',
   sources:[
     'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591-612. https://doi.org/10.1177/1745691613504116',
@@ -2092,7 +2092,7 @@ CALM.module({id:'s7',n:7,title:RES.titles[6],minutes:10,doneTitle:'Phase 1 compl
   /* ---------- Learn: regulation is a flexible process ---------- */
   {id:'process',stage:'Learn',cls:'top',hint:'Tap each of the 4 abilities',
    html:'<div class="txt"><h2 class="rise">Regulation is a flexible process</h2>'+
-     '<p class="lead rise">Over the past 6 days you\'ve practiced recognizing early signals, making adjustments, shifting your attention, considering other responses, adapting when plans change and staying present. Knowing several strategies is different from knowing which one might be useful in a particular situation, and no single strategy works for every one.</p>'+
+     '<p class="lead rise">Over the past 6 days you\'ve practiced recognizing early signals, making adjustments, shifting your attention, considering other responses, adapting when plans change and staying present. Knowing several strategies is different from knowing which one might be useful in a particular situation, and no single strategy works for every stressful situation.</p>'+
      '<p class="rise">These 4 questions can organize your approach. Tap each.</p>'+
      '<div class="rise">'+R.rail(ABIL,{tap:true})+'</div>'+
      '<p class="soft rise" style="margin-top:6px">You\'ll explore Reframe, Recover and Respond in more depth in the next phases. For now, your focus is flexibility within Regulate, and you don\'t need to use all 4 every time. Sometimes recognizing a signal and making 1 small adjustment is enough.</p></div>',
@@ -2157,7 +2157,7 @@ CALM.module({id:'s7',n:7,title:RES.titles[6],minutes:10,doneTitle:'Phase 1 compl
    html:'<div class="txt"><h2 class="rise">My Personal Regulation Flexibility Plan</h2>'+
      '<p class="lead rise">Here\'s your plan, brought together from this week. Go back to any step to change it.</p>'+
      '<div class="s7-plan rise"></div>'+R.keep('plan')+
-     '<div class="s7-ch rise"><h3>Real-world challenge</h3><p>Over the next week, use your plan during 1 challenging situation. You don\'t need to use every strategy. Recognize 1 early signal, identify what the situation requires, choose 1 adjustment, check whether it\'s helping, and consider another response if necessary. Afterward, ask yourself what you learned about which strategies are most useful in that situation.</p></div></div>',
+     '<div class="s7-ch rise"><h3>Real-world challenge</h3><p>Over the next week, use your plan during 1 challenging situation. You don\'t need to use every strategy. Recognize 1 early signal, identify what the situation requires, choose 1 adjustment, check whether it\'s helping and consider another response if necessary. Afterward, ask yourself what you learned about which strategies are most useful in that situation.</p></div></div>',
    enter:function(el,api){
      var rows=function(){return [['When stress begins to build, I often notice',signals(),'#8BD3E6'],['The situations that challenge me most are',sits(),'#F1B434'],['Before responding automatically, I want to remember',String(api.get('s7.remind','')).trim(),'#6DCDB8'],
        ['The regulation strategies I want to practice are',arr(api.get('s7.options',[])).map(low),'#407EC9'],['When I notice my signal, I can try',vp(api.get('s7.try','')),'#6DCDB8'],['If my first approach isn\'t helping, I can',vp(api.get('s7.else','')),'#8BD3E6'],['People or resources I can turn to for support include',String(api.get('s7.support','')).trim(),'#E06287']]};
@@ -2252,14 +2252,14 @@ CALM.module({id:'s8',n:8,title:RES.titles[7],minutes:10,
   {id:'thoughts',stage:'Practice',cls:'top',
    html:'<div class="txt">'+rail(1)+'<h2 class="rise">Identify</h2>'+
      '<p class="lead rise">What thoughts appeared? Write them down as they actually occurred, without trying to make them sound more reasonable.</p>'+
-     '<div class="rise" style="margin-top:20px">'+R.field('s8.thought','My thoughts',THO,'The thought, in its own words',{max:200})+'</div></div>',
+     '<div class="rise" style="margin-top:20px">'+R.field('s8.thought','My thoughts',THO,'The thought, as it came to you',{max:200})+'</div></div>',
    enter:function(el,api){R.fieldWire(el,api)}},
 
   /* ---------- Practice step 3: recognize the pattern ---------- */
   {id:'pattern',stage:'Practice',cls:'top',
    get html(){var t=String(G('s8.thought','')).trim();
      return '<div class="txt">'+rail(1)+'<h2 class="rise">Recognize the pattern</h2>'+
-     '<p class="lead rise">'+(t?'Look at your thought: <b style="color:#fff;font-weight:450">"'+esc(t.replace(/^"|"$/g,''))+'"</b> ':'Review what you wrote. ')+'Do any of the 5 patterns sound familiar? It may reflect more than 1, or none of them.</p>'+
+     '<p class="lead rise">'+(t?'Look at your thought: <b style="color:#fff;font-weight:450">"'+esc(t.replace(/^"|"$/g,'').replace(/\.+$/,''))+(/[!?]"?$/.test(t)?'':'.')+'"</b> ':'Review what you wrote. ')+'Do any of the 5 patterns sound familiar? It may reflect more than 1, or none of them.</p>'+
      '<div class="chips rise" data-chips="s8.pattern" data-max="2" style="margin-top:20px">'+PATS.map(function(p){return '<button>'+p.name+'</button>'}).join('')+'<button>None of these</button></div>'+
      '<p class="soft rise" style="margin-top:18px">The purpose isn\'t to force a label. It\'s to notice what your mind tends to do.</p></div>'},
    enter:function(el,api){var box=el.querySelector('[data-chips]');
@@ -2337,7 +2337,7 @@ var KIND=[{name:'Facts',q:'What do I know?',c:'#8BD3E6',d:'Details that can be d
  {name:'Interpretations',q:'What meaning am I giving the situation?',c:'#E06287',d:'How you understand or explain what happened.'},
  {name:'Unknowns',q:'What information is still missing?',c:'#6DCDB8',d:'Details you don\'t yet have enough information to establish.'}];
 var EX=[['"My manager asked to speak with me tomorrow."',0],['"My manager is unhappy with my performance."',1],['"This meeting means my work isn\'t valued."',2],['"I don\'t know what my manager wants to discuss."',3]];
-var STEPS=[['Notice','Recognize the thought or conclusion that appeared.'],['Separate','Identify what is directly known and what is being assumed.'],['Examine','Consider what information supports your interpretation and what remains uncertain.'],['Clarify','Identify whether you need more information, another explanation or a practical next step.']];
+var STEPS=[['Notice','Recognize the thought or conclusion that appeared.'],['Separate','Identify what\'s directly known and what\'s being assumed.'],['Examine','Consider what information supports your interpretation and what remains uncertain.'],['Clarify','Identify whether you need more information, another explanation or a practical next step.']];
 var SIT=['Someone gave me unexpected feedback','A message went unanswered','A meeting was rescheduled','A plan changed unexpectedly','Someone seemed unusually quiet','I made a mistake at work or during a performance'];
 var CLAR=['Ask someone a direct question','Gather more information','Wait until more information becomes available','Review what actually happened','Recognize that the situation is uncertain for now','Take an appropriate action based on what I already know'];
 function rail(i){return R.rail(STEPS,{cur:i})}
@@ -2375,7 +2375,7 @@ CALM.module({id:'s9',n:9,title:RES.titles[8],minutes:10,
    html:'<div class="rz-lay"><div class="hd"><h2 class="rise">Why this matters</h2>'+
      '<p class="lead rise">Imagine a friend cancels plans at the last minute. You might assume they no longer want to spend time with you, or take it as a sign the relationship is changing. But you may not know the reason, and the available information may not yet establish which explanation is right.</p>'+
      '<p class="rise">The goal isn\'t to assume everything is fine. It\'s to avoid treating an unconfirmed explanation as the only possible truth.</p></div>'+
-     '<div class="ar rise"><div class="s9-done" role="img" aria-label="The cancelled plans example, separated into facts, assumptions, interpretations and unknowns">'+
+     '<div class="ar rise"><div class="s9-done" role="img" aria-label="The canceled plans example, separated into facts, assumptions, interpretations and unknowns">'+
        [['Fact','The plans were canceled.',0],['Assumption','My friend no longer wants to spend time with me.',1],['Interpretation','The relationship is changing.',2],['Unknown','The reason for the cancellation.',3]].map(function(r){return '<div style="--c:'+KIND[r[2]].c+'"><i></i><p class="k">'+r[0]+'</p><p class="v">'+r[1]+'</p></div>'}).join('')+'</div></div>'+
      '<div class="bd rise"><p class="soft">'+R.preview(STEPS)+' You don\'t need to reach a final conclusion, and sometimes recognizing what remains unknown is the most useful outcome.</p></div></div>'},
 
@@ -2403,7 +2403,7 @@ CALM.module({id:'s9',n:9,title:RES.titles[8],minutes:10,
   {id:'examine',stage:'Practice',cls:'top',
    get html(){var t=String(G('s9.thought','')).trim();
      return '<div class="txt">'+rail(2)+'<h2 class="rise">Examine</h2>'+
-     '<p class="lead rise">Look at your original interpretation'+(t?': <b style="color:#fff;font-weight:450">'+esc(t)+'</b>':'')+'. You don\'t have to decide it\'s wrong. Simply consider whether the available information supports it as strongly as you first thought.</p>'+
+     '<p class="lead rise">Look at your original interpretation'+(t?': <b style="color:#fff;font-weight:450">'+esc(t.replace(/[.!]+$/,''))+'</b>':'')+(/\?$/.test(t)?' ':'. ')+'You don\'t have to decide it\'s wrong. Simply consider whether the available information supports it as strongly as you first thought.</p>'+
      '<div class="rz-qs rise"><p style="--c:#8BD3E6">What information supports this interpretation?</p><p style="--c:#F1B434">Am I treating a possibility as a certainty?</p><p style="--c:#6DCDB8">Is there information I may be overlooking?</p><p style="--c:#407EC9">Could another explanation also fit the facts?</p></div>'+
      '<div class="rise" style="margin-top:26px">'+R.field('s9.notice','What I notice after examining the situation',[],'Optional',{max:200})+'</div></div>'},
    enter:function(el,api){R.fieldWire(el,api)}},
@@ -2466,7 +2466,7 @@ var RESP=['Trying to predict what will happen','Looking for reassurance','Search
 function rail(i){return R.rail(STEPS,{cur:i})}
 
 CALM.module({id:'s10',n:10,title:RES.titles[9],minutes:10,
-  takeaway:'I don\'t need to know exactly how everything will turn out to take a useful next step. I can acknowledge what\'s uncertain, focus on what I can influence, and stay open to new information.',
+  takeaway:'I don\'t need to know exactly how everything will turn out to take a useful next step. I can acknowledge what\'s uncertain, focus on what I can influence and stay open to new information.',
   carry:'Resilience doesn\'t require knowing exactly what will happen. It involves recognizing what\'s uncertain, identifying what you can influence and deciding how to move forward while some questions remain unanswered.',
   sources:[
     'Carleton, R. N. (2016). Into the unknown: A review and synthesis of contemporary models involving uncertainty. Journal of Anxiety Disorders, 39, 30-43. https://doi.org/10.1016/j.janxdis.2016.02.007',
@@ -2534,9 +2534,9 @@ CALM.module({id:'s10',n:10,title:RES.titles[9],minutes:10,
      '<div class="rise">'+R.summary([['A situation that tends to create uncertainty for me','s10.situation',0,'A situation']])+'</div>'+
      '<div class="rise" style="margin-top:14px">'+R.field('s10.respond','When I feel uncertain, I often respond by',RESP,'How I tend to respond')+'</div>'+
      '<div class="rise" style="margin-top:14px">'+R.summary([['1 thing I can clarify','s10.clarify',0,'Something to clarify'],['1 thing I can influence','s10.influence',0,'Something I can influence'],['1 thing I can\'t determine right now','s10.cannot',0,'Something I can\'t determine'],['A useful next step I can take without having all the answers','s10.action',0,'A next step']])+'</div>'+
-     R.challenge('Over the next 24 hours, notice 1 moment when you feel pressure to figure out something that\'s still uncertain. Before spending more time thinking about it, ask whether there\'s useful information you can gather, something within your influence you can act on, or something you need to allow to remain unknown for now. Then choose 1 appropriate next step.')+'</div>',
+     R.challenge('Over the next 24 hours, notice 1 moment when you feel pressure to figure out something that\'s still uncertain. Before spending more time thinking about it, ask whether there\'s useful information you can gather, something within your influence you can act on or something you need to allow to remain unknown for now. Then choose 1 appropriate next step.')+'</div>',
    enter:function(el,api){R.fieldWire(el,api);
-     var paint=function(){var a=vp(api.get('s10.action',''));api.set('s10.mine',a);api.set('s10.apply',a?'When I feel pressure to figure out something uncertain, take a useful next step like this one: '+a+'.':'When I feel pressure to figure out something uncertain, choose 1 appropriate next step without waiting for complete certainty.')};
+     var paint=function(){var a=vp(api.get('s10.action',''));api.set('s10.mine',a);api.set('s10.apply',a?'When I feel pressure to figure out something uncertain, take a useful next step: '+a+'.':'When I feel pressure to figure out something uncertain, choose 1 appropriate next step without waiting for complete certainty.')};
      el.addEventListener('input',paint);paint()}}
 
   ],RES.close(10))
@@ -2613,7 +2613,7 @@ var STORY=['"They\'re ignoring me."','"I must have said something wrong."','"The
 /* LEARN: the doc's 3 questions, each with its own explanation. */
 var QS=[{q:'What information supports this interpretation?',c:'#8BD3E6',d:'Look at what you actually know: what happened, what you observed and what information supports the conclusion you\'re drawing.'},
  {q:'What information might I be missing?',c:'#6DCDB8',d:'Consider what you don\'t yet know. Could there be another explanation or information you haven\'t considered, or are you making a prediction about something that hasn\'t happened?'},
- {q:'What is another reasonable interpretation?',c:'#407EC9',d:'You don\'t have to convince yourself that everything is positive. Simply consider whether another explanation is possible and consistent with the available information.'}];
+ {q:'What\'s another reasonable interpretation?',c:'#407EC9',d:'You don\'t have to convince yourself that everything is positive. Simply consider whether another explanation is possible and consistent with the available information.'}];
 var EG1='"My presentation went badly. Everyone must think I was unprepared."',EG2='"I struggled with part of the presentation, but I don\'t know what everyone thought. I can identify what I want to improve."';
 var STEPS=[['Notice','Recognize the interpretation you\'re making about a situation.'],['Examine','Identify the information that supports your interpretation and what may be missing.'],['Reconsider','Develop another reasonable explanation without dismissing legitimate concerns.'],['Choose','Decide how you want to respond based on the fuller picture.']];
 /* suggestions, in the doc's words: the Opening's situations and first interpretations, and what the Learn example says an interpretation can lead to */
@@ -2625,8 +2625,8 @@ function unq(s){return String(s==null?'':s).trim().replace(/^"|"$/g,'')}
 function val(el,k){var i=el.querySelector('input[data-save="'+k+'"]');return String(i?i.value:G(k,'')).trim()}
 
 CALM.module({id:'s11',n:11,title:RES.titles[10],minutes:10,
-  takeaway:'My first interpretation of a situation isn\'t always the only possible explanation. I can examine what I know, consider other perspectives, and choose how I want to respond.',
-  carry:'A more flexible perspective isn\'t necessarily a more positive one. It\'s one that considers the available information more completely.',
+  takeaway:'My first interpretation of a situation isn\'t always the only possible explanation. I can examine what I know, consider other perspectives and choose how I want to respond.',
+  carry:'A more flexible perspective isn\'t necessarily more positive. It considers the available information more completely.',
   sources:[
     'Beck, A. T. (1976). Cognitive therapy and the emotional disorders. International Universities Press.',
     'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591-612. https://doi.org/10.1177/1745691613504116',
@@ -2658,14 +2658,14 @@ CALM.module({id:'s11',n:11,title:RES.titles[10],minutes:10,
   /* ---------- Learn 2: 3 questions that create perspective flexibility ---------- */
   {id:'questions',stage:'Learn',cls:'top',hint:'Open each of the 3 questions',
    html:'<div class="rz-lay"><div class="hd"><h2 class="rise">3 questions that create perspective flexibility</h2>'+
-     '<p class="lead rise">When you notice an interpretation influencing your response, these questions can help. Here they are with a presentation that didn\'t go the way you wanted. Open each one.</p></div>'+
+     '<p class="lead rise">When you notice an interpretation influencing your response, these questions can help. Here they are applied to a presentation that didn\'t go the way you wanted. Open each one.</p></div>'+
      '<div class="ar rise"><div class="s11-eg" role="img" aria-label="An initial interpretation of a presentation, and another reasonable interpretation that appears once the 3 questions are opened">'+
        '<div class="q" style="--c:#F1B434"><i></i><p class="k">Initial interpretation</p><p class="v">'+EG1+'</p></div>'+
        '<div class="s11-seg">'+QS.map(function(q){return '<i style="--c:'+q.c+'"></i>'}).join('')+'</div>'+
        '<div class="q none s11-alt" style="--c:#6DCDB8" aria-live="polite"><i></i><p class="k">Another reasonable interpretation</p><p class="v">Open the 3 questions to see it.</p></div></div></div>'+
      '<div class="bd rise"><div class="s11-qs" data-req="x">'+QS.map(function(q,i){return '<button type="button" data-i="'+i+'" style="--c:'+q.c+'" aria-expanded="false"><b>'+(i+1)+'</b><span>'+q.q+'</span></button><p>'+q.d+'</p>'}).join('')+'</div>'+
      '<p class="soft" data-beat="1">The alternative interpretation doesn\'t erase the difficult experience. It creates a more complete perspective.</p>'+
-     '<p class="soft" data-beat="1">'+R.preview(STEPS)+' A more flexible perspective isn\'t necessarily a more positive one. It\'s one that considers the available information more completely.</p></div></div>',
+     '<p class="soft" data-beat="1">'+R.preview(STEPS)+' A more flexible perspective isn\'t necessarily more positive. It considers the available information more completely.</p></div></div>',
    enter:function(el,api){var box=el.querySelector('.s11-qs'),bs=box.querySelectorAll('button'),ps=box.querySelectorAll('p'),segs=el.querySelectorAll('.s11-seg i'),alt=el.querySelector('.s11-alt'),
        seen=arr(api.get('s11.qseen',[])),cur=-1,narrow=window.matchMedia&&matchMedia('(max-width:879px)').matches;
      var paint=function(){bs.forEach(function(b,j){b.classList.toggle('seen',seen.indexOf(j)>-1);b.classList.toggle('cur',j===cur);b.setAttribute('aria-expanded',j===cur);ps[j].classList.toggle('on',j===cur)});
@@ -2721,9 +2721,9 @@ CALM.module({id:'s11',n:11,title:RES.titles[10],minutes:10,
        '<div class="s'+(t?' cur':'')+'"><span><small>My first interpretation</small><b style="font-weight:inherit">'+(t?esc(t):'Not filled in yet')+'</b></span><i></i></div>'+
        '<div class="fact"><i></i><p class="k">What happened</p><p class="v'+(s?'':' none')+'">'+(s?esc(s):'Your situation')+'</p></div>'+
        '<div class="s b alt s11-a"><span><small>Another way I could understand it</small><b style="font-weight:inherit"></b></span><i></i></div></div></div>'+
-     '<div class="bd rise">'+R.field('s11.alt','What is another way I could understand this situation?',['I don\'t have enough information yet'],'Another explanation that fits what I know',{max:200})+
+     '<div class="bd rise">'+R.field('s11.alt','What\'s another way I could understand this situation?',['I don\'t have enough information yet'],'Another explanation that fits what I know',{max:200})+
        '<div class="rz-qs" style="margin-top:24px"><p style="--c:#6DCDB8">Does this alternative explanation fit the information I currently have?</p></div>'+
-       '<p class="soft" style="margin-top:18px">The goal isn\'t to invent a positive explanation. It\'s to consider whether your initial interpretation is the only reasonable one, and an alternative is a possibility, not a fact.</p></div></div>'},
+       '<p class="soft" style="margin-top:18px">The goal isn\'t to invent a positive explanation. It\'s to consider whether your initial interpretation is the only reasonable one, keeping in mind that an alternative is a possibility, not a fact.</p></div></div>'},
    enter:function(el,api){var a=el.querySelector('.s11-a'),at=a.querySelector('b'),was=!!val(el,'s11.alt');
      var paint=function(){var v=unq(val(el,'s11.alt'));at.textContent=v||'Not filled in yet';a.classList.toggle('cur',!!v);
        if(v&&!was)api.spark(a.querySelector('i'),{n:8,dist:38,colors:['#6DCDB8','#8BD3E6']});was=!!v};
@@ -2740,7 +2740,7 @@ CALM.module({id:'s11',n:11,title:RES.titles[10],minutes:10,
        '<div class="s b alt'+(a?' cur':'')+'"><span><small>Another way I could understand it</small><b style="font-weight:inherit">'+(a?esc(a):'Not filled in yet')+'</b></span><i></i></div>'+
        '<div class="fact s11-nx"><i></i><p class="k">My next step</p><p class="v none"></p></div></div></div>'+
      '<div class="bd rise"><div class="rz-qs"><p style="--c:#F1B434">Does my initial interpretation still seem accurate?</p><p style="--c:#6DCDB8">Would a different perspective change how I want to respond?</p></div>'+
-       '<div style="margin-top:26px">'+R.field('s11.next','What is the most useful next step?',[],'A next step',{max:200})+'</div>'+
+       '<div style="margin-top:26px">'+R.field('s11.next','What\'s the most useful next step?',[],'A next step',{max:200})+'</div>'+
        '<p class="soft" style="margin-top:16px">You don\'t need to change your interpretation if the available information supports it. Considering another perspective should never require dismissing legitimate concerns, boundaries or evidence.</p></div></div>'},
    enter:function(el,api){var nx=el.querySelector('.s11-nx'),nv=nx.querySelector('.v'),was=!!val(el,'s11.next');
      var paint=function(){var v=val(el,'s11.next');nv.textContent=v||'Not filled in yet';nv.classList.toggle('none',!v);nx.classList.toggle('on',!!v);
@@ -2813,7 +2813,7 @@ var R=RES,esc=R.esc,low=R.low,cap=R.cap,vp=R.vp,uniq=R.uniq,arr=R.arr,G=function
 RES.frame(12,{
   checkin:['Think about a recent situation that frustrated you. It could involve work, a relationship, a personal goal, a change in plans or an everyday inconvenience.',
     ['What happened?','What did I expect to happen instead?','What made the situation frustrating?','Did I become focused on 1 explanation or outcome?','Did I consider another perspective?','When I become frustrated, what becomes difficult for me to see or consider?'],''],
-  ask:'use Pause, Assess, Adjust, Check in 1 moment when frustration made you feel strongly attached to a particular explanation, expectation or outcome',
+  ask:'notice 1 moment when frustration made you feel strongly attached to a particular explanation, expectation or outcome and use Pause, Assess, Adjust, Check before responding',
   reflect:['What situations make it hardest for me to consider another perspective?','What expectations tend to contribute to my frustration?','How can I consider another person\'s viewpoint without dismissing my own?','What might change if I created more options before responding?','When I become frustrated, what would help me remain open to more than 1 possible response?']
 });
 
@@ -2851,7 +2851,7 @@ function val(el,k){var i=el.querySelector('input[data-save="'+k+'"]');return Str
 function win(sit,rows,v,cls){return '<div class="s12-win '+(cls||'')+'" data-v="'+v+'"><p class="sit">'+sit+'</p><div class="s12-rows">'+rows.map(function(r,i){return '<p class="'+(i?'':'first ')+(i<=v?'in':'')+'" style="--c:'+r[1]+'"><i></i><span>'+r[0]+'</span></p>'}).join('')+'</div></div>'}
 
 CALM.module({id:'s12',n:12,title:RES.titles[11],minutes:10,
-  takeaway:'Frustration can make 1 perspective feel like the only perspective. I can acknowledge what\'s frustrating, consider the situation more broadly, and choose a response that reflects what matters most.',
+  takeaway:'Frustration can make 1 perspective feel like the only perspective. I can acknowledge what\'s frustrating, consider the situation more broadly and choose a response that reflects what matters most.',
   carry:'The goal isn\'t to eliminate frustration. It\'s to make room for a more intentional response.',
   sources:[
     'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591-612. https://doi.org/10.1177/1745691613504116',
@@ -2938,7 +2938,7 @@ CALM.module({id:'s12',n:12,title:RES.titles[11],minutes:10,
      '<p class="lead rise">Consider what the situation requires, then choose 1 response. Sometimes the best response is to adjust your expectations, and sometimes it\'s to ask a question, clarify a misunderstanding, communicate a concern or establish a boundary.</p></div>'+
      '<div class="ar rise"><p class="s12-pl" id="s12pl">Tap the response you\'d choose</p>'+PICK+
        '<p class="soft" style="margin-top:18px;max-width:560px">Perspective flexibility means considering the options before choosing the response.</p></div>'+
-     '<div class="bd rise">'+R.field('s12.address','What is most important to address?',[],'What needs to be addressed',{max:200})+
+     '<div class="bd rise">'+R.field('s12.address','What\'s most important to address?',[],'What needs to be addressed',{max:200})+
        R.field('s12.way1','What are 2 possible ways I could respond?',WAY1,'1 way I could respond',{max:200})+
        R.field('s12.way2','',WAY2,'Another way I could respond',{max:200,aria:'Another way I could respond'})+'</div></div>',
    enter:function(el,api){pickWire(el,api)}},
@@ -2961,7 +2961,7 @@ CALM.module({id:'s12',n:12,title:RES.titles[11],minutes:10,
      '<div class="rise">'+R.summary([['1 situation that commonly frustrates me is','s12.situation',0,'A situation']])+'</div>'+
      '<div class="rise" style="margin-top:14px">'+R.field('s12.focus','When this happens, I tend to focus on',FOCUS,'What I tend to focus on')+'</div>'+
      '<div class="rise" style="margin-top:14px">'+R.summary([['The expectation or concern underneath my frustration is','s12.under',0,'An expectation or concern'],['1 perspective I could consider before responding is','s12.alt',0,'Another perspective'],['A response that would better reflect what matters to me is','s12.choice',0,'A response']])+'</div>'+
-     R.challenge('Over the next 24 hours, notice 1 moment when frustration makes you feel strongly attached to a particular explanation, expectation or outcome. Use Pause, Assess, Adjust, Check, and before responding, ask what\'s underneath your frustration, what you\'re assuming about the situation, what you might be missing and what the situation actually requires from you. You might decide that your original position is still appropriate, or you might identify another way to approach the situation. Either way, the goal is to make a more intentional choice.')+'</div>',
+     R.challenge('Over the next 24 hours, notice 1 moment when frustration makes you feel strongly attached to a particular explanation, expectation or outcome. Use Pause, Assess, Adjust, Check: before responding, ask what\'s underneath your frustration, what you\'re assuming about the situation, what you might be missing and what the situation actually requires from you. You might decide that your original position is still appropriate, or you might identify another way to approach the situation. Either way, the goal is to make a more intentional choice.')+'</div>',
    enter:function(el,api){
      var paint=function(){var c=vp(api.get('s12.choice','')).replace(/[.!?]+$/,'');if(R.symptom(c))c='';api.set('s12.mine',c);
        api.set('s12.apply','When frustration makes me feel strongly attached to 1 explanation, expectation or outcome, use Pause, Assess, Adjust, Check: ask what\'s underneath it and what I might be missing before responding.'+(c?' Then try this: '+c+'.':''))};
@@ -3063,7 +3063,7 @@ function txt(k){return String(G(k,'')==null?'':G(k,'')).trim()}
 function mapHTML(label,rows){return '<div class="s13-map" role="img" aria-label="'+esc(label)+'"><div class="src"><i></i></div><div class="rows">'+rows.join('')+'</div></div>'}
 
 CALM.module({id:'s13',n:13,title:RES.titles[12],minutes:10,
-  takeaway:'A setback is 1 experience, not a complete definition of my ability or potential. I can acknowledge what happened, identify what I can learn, and decide how I want to move forward.',
+  takeaway:'A setback is 1 experience, not a complete definition of my ability or potential. I can acknowledge what happened, identify what I can learn and decide how I want to move forward.',
   carry:'You don\'t have to find a positive lesson in every difficult experience. Tomorrow you\'ll bring Days 8 to 13 together in your Perspective Flexibility Plan.',
   sources:[
     'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591-612. https://doi.org/10.1177/1745691613504116',
@@ -3114,8 +3114,8 @@ CALM.module({id:'s13',n:13,title:RES.titles[12],minutes:10,
   /* ---------- Practice step 1: notice ---------- */
   {id:'notice',stage:'Practice',cls:'top',
    html:'<div class="txt">'+rail(0)+'<h2 class="rise">Notice</h2>'+
-     '<p class="lead rise">Choose a recent setback or disappointing experience. Select something manageable rather than an intensely distressing experience, and there\'s no need to share anything deeply personal.</p>'+
-     '<p class="rise">Describe the experience, and recognize the thoughts and conclusions that came up after it.</p>'+
+     '<p class="lead rise">Choose a recent setback or disappointing experience, something manageable rather than intensely distressing. There\'s no need to share anything deeply personal.</p>'+
+     '<p class="rise">Describe the experience and recognize the thoughts and conclusions that came up after it.</p>'+
      '<div class="rise" style="margin-top:20px">'+R.field('s13.happened','What happened?',HAP,'The experience, in a few words')+R.field('s13.hoped','What outcome was I hoping for?',[],'What I hoped would happen')+R.field('s13.told','What did I initially tell myself about the experience?',TOLD,'What I told myself',{max:200})+'</div></div>',
    enter:function(el,api){R.fieldWire(el,api)}},
 
@@ -3160,7 +3160,7 @@ CALM.module({id:'s13',n:13,title:RES.titles[12],minutes:10,
    html:'<div class="txt">'+rail(3)+'<h2 class="rise">Adjust</h2>'+
      '<p class="lead rise">Decide what makes sense moving forward, based on what you learned. What would be the most useful response to this experience?</p>'+
      '<div class="s13-resp rise" style="margin-top:16px" role="group" aria-label="Possible responses">'+RESP.map(function(r){return '<button type="button" data-v="'+esc(r[0])+'" aria-pressed="false"><svg viewBox="0 0 72 24" aria-hidden="true"><path class="bg" d="'+r[1]+'"/><path class="fg" pathLength="1" d="'+r[1]+'"/></svg><span>'+r[0]+'</span></button>'}).join('')+'</div>'+
-     '<p class="soft rise" style="margin-top:14px">Not every setback requires the same response. Rest, support or changing direction are legitimate responses.</p>'+
+     '<p class="soft rise" style="margin-top:14px">Not every setback requires the same response. Rest, support and a change of direction are all legitimate responses.</p>'+
      '<div class="rise" style="margin-top:22px">'+R.field('s13.adjust','1 adjustment or next step I want to make',NEXT,'An adjustment or next step')+'</div></div>',
    enter:function(el,api){var bs=el.querySelectorAll('.s13-resp button');
      var paint=function(){var v=api.get('s13.response','');bs.forEach(function(b){var on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
@@ -3280,14 +3280,14 @@ var STEPS=[['Challenges','Identify my perspective challenges.'],['Patterns','Rec
 /* the doc's examples. Situations come from its CHECK IN; the rest from each EXPERIENCE step. */
 var SIT=['Receiving criticism or feedback','Waiting for an important decision','Experiencing a disagreement','Dealing with unexpected changes','Making mistakes or experiencing setbacks','Feeling misunderstood','Facing situations where I don\'t have enough information'];
 var PATS=[['Worst-case predictions','#F1B434'],['Assuming what others think','#E06287'],['All-or-nothing thinking','#8BD3E6'],['Overgeneralizing','#407EC9'],['Negative filtering','#6DCDB8']];
-var QS=['What do I actually know?','What am I assuming?','What information am I missing?','What else could explain this?','What might another person be experiencing?','What can I learn from this?','What is within my influence right now?'];
+var QS=['What do I actually know?','What am I assuming?','What information am I missing?','What else could explain this?','What might another person be experiencing?','What can I learn from this?','What\'s within my influence right now?'];
 var SLOTS=[['qFacts','When I need to separate facts from assumptions, I can ask','#8BD3E6'],['qUncertain','When I\'m dealing with uncertainty, I can ask','#6DCDB8'],['qFrustrated','When I\'m frustrated, I can ask','#F1B434'],['qSetback','When I\'m interpreting a setback, I can ask','#407EC9']];
 var RESP=['Gather additional information','Ask a clarifying question','Consider another explanation','Take time before responding','Communicate a concern','Seek another person\'s perspective','Establish a boundary','Adjust an expectation','Identify a different next step'];
 /* Step 5 suggestions: the doc's LEARN description of each part of its process, in the first person */
 var FIRST=['Recognize the thinking pattern, assumption or interpretation influencing my response'];
 var EXAM=['What I know, what I\'m assuming and what information may be missing'];
 var CONS=['Another reasonable explanation or viewpoint'];
-var CHOO=['The response that best fits the situation and what matters to me'];
+var CHOO=['Respond in the way that best fits the situation and what matters to me'];
 var REACT=['Frustration','Uncertainty','Getting stuck in 1 interpretation'];
 var SIGN=['Becoming frustrated','Feeling uncertain','Getting stuck in an interpretation'];
 var FOCUS12={'what went wrong':'Focusing on what went wrong','what someone else should have done':'Focusing on what someone else should have done','why the situation is unacceptable':'Focusing on why the situation is unacceptable'};
@@ -3305,7 +3305,7 @@ function pats(){var o=arr(G('s14.patterns',[])).slice(),own=txt('s14.patternsOwn
 function resps(){var o=arr(G('s14.responses',[])).slice(),own=txt('s14.responsesOwn');if(own)o.push(own);return uniq(o)}
 
 CALM.module({id:'s14',n:14,title:RES.titles[13],minutes:10,doneTitle:'Phase 2 complete',
-  takeaway:'I don\'t have to accept my first interpretation as the complete story. I can recognize my thinking patterns, examine what I know, consider other perspectives, and choose a response that reflects the situation and what matters to me.',
+  takeaway:'I don\'t have to accept my first interpretation as the complete story. I can recognize my thinking patterns, examine what I know, consider other perspectives and choose a response that reflects the situation and what matters to me.',
   carry:'Your plan stays editable, so you can update it as you gain experience using these skills. Next comes Recover: returning toward balance after challenges.',
   sources:[
     'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591-612. https://doi.org/10.1177/1745691613504116',
@@ -3326,7 +3326,7 @@ CALM.module({id:'s14',n:14,title:RES.titles[13],minutes:10,doneTitle:'Phase 2 co
      '<div class="ar rise"><div class="s14-caps" data-req="x" role="group" aria-label="The 6 capabilities from this phase">'+SIX.map(function(s,i){return '<button type="button" data-i="'+i+'" style="--c:'+s[2]+';--o:'+s[3]+'px" aria-pressed="false"><span class="tr"><i></i></span><b>'+s[0]+'</b></button>'}).join('')+'</div>'+
        '<div class="s14-det"><div class="rz-panel none" aria-live="polite">Tap a capability to open it.</div></div></div>'+
      '<div class="bd rise"><p class="soft" data-beat="1">That doesn\'t mean your thoughts are wrong or that every situation has an easy alternative explanation. These aren\'t 6 separate techniques that must always be used in order, but different ways of developing a more flexible relationship with your thoughts and interpretations.</p>'+
-     '<p class="soft" data-beat="2">When a situation begins to challenge your perspective, you can recognize the thinking pattern, assumption or interpretation influencing your response, identify what you know, what you\'re assuming and what information may be missing, consider another reasonable explanation or viewpoint, and decide what response best fits the situation and what matters to you. You may not need all of that every time. Sometimes recognizing an assumption is enough, and other times you may need more information, a conversation, a boundary or a change in approach. The purpose is to create options rather than automatically following your first interpretation.</p>'+
+     '<p class="soft" data-beat="2">When a situation begins to challenge your perspective, you can recognize the thinking pattern, assumption or interpretation influencing your response, identify what you know, what you\'re assuming and what information may be missing, consider another reasonable explanation or viewpoint, then decide what response best fits the situation and what matters to you. You may not need all of that every time. Sometimes recognizing an assumption is enough, and other times you may need more information, a conversation, a boundary or a change in approach. The purpose is to create options rather than automatically following your first interpretation.</p>'+
      '<p class="soft" data-beat="3">Today you\'ll bring these skills together into your own Personal Perspective Flexibility Plan. It isn\'t about memorizing a process or following a perfect set of steps, but about identifying what tends to challenge your perspective and creating a practical reminder of how you want to approach those moments. '+R.preview(STEPS)+'</p></div></div>',
    enter:function(el,api){var box=el.querySelector('.s14-caps'),bs=box.querySelectorAll('button'),pan=el.querySelector('.s14-det .rz-panel'),seen=arr(api.get('s14.seen',[])),cur=-1;
      var paint=function(){bs.forEach(function(b,j){var on=seen.indexOf(j)>-1;b.classList.toggle('on',on);b.classList.toggle('cur',j===cur);b.setAttribute('aria-pressed',j===cur)});
@@ -3372,7 +3372,7 @@ CALM.module({id:'s14',n:14,title:RES.titles[13],minutes:10,doneTitle:'Phase 2 co
      pre('s14.patterns',p8);var f=low(txt('s12.focus'));if(FOCUS12[f])pre('s14.sign',FOCUS12[f]);
      var sign=uniq((FOCUS12[f]?[FOCUS12[f]]:[]).concat(SIGN));
      return '<div class="txt">'+rail(1)+'<h2 class="rise">Recognize my thinking patterns</h2>'+
-     '<p class="lead rise">Review the thinking patterns explored on Day 8. Which ones do you recognize most often? Choose the ones you want to become more aware of.'+(p8.length?' The ones you picked on Day 8 are already chosen.':'')+'</p>'+
+     '<p class="lead rise">Review the thinking patterns you explored on Day 8. Choose the ones you recognize most often and want to become more aware of.'+(p8.length?' The ones you picked on Day 8 are already chosen.':'')+'</p>'+
      '<div class="s14-pats rise" role="group" aria-label="Thinking patterns" style="margin-top:16px">'+PATS.map(function(p){return '<button type="button" data-v="'+esc(p[0])+'" style="--c:'+p[1]+'" aria-pressed="false"><i></i><span>'+p[0]+'</span></button>'}).join('')+'</div>'+
      '<input class="s14-own rise" type="text" data-save="s14.patternsOwn" placeholder="Other patterns I\'ve noticed" aria-label="Other patterns I\'ve noticed" maxlength="100">'+
      '<div class="rise" style="margin-top:26px">'+R.field('s14.sign','1 early sign that my perspective may be narrowing is',sign,'An early sign',{max:160})+'</div></div>'},
@@ -3424,10 +3424,10 @@ CALM.module({id:'s14',n:14,title:RES.titles[13],minutes:10,doneTitle:'Phase 2 co
      '<p class="lead rise">Complete the following. Each line has a suggestion from this phase if you\'d like a starting point.</p></div>'+
      '<div class="ar rise"><p class="s14-sent" aria-live="polite"></p></div>'+
      '<div class="bd rise">'+
-       R.field('s14.first','When I notice that I\'m becoming frustrated, uncertain or stuck in an interpretation, I will first',FIRST,'What I\'ll do first',{max:200})+
-       R.field('s14.examine','I will remind myself to examine',EXAM,'What I\'ll examine',{max:200})+
-       R.field('s14.consider','I will consider',CONS,'What I\'ll consider',{max:200})+
-       R.field('s14.choose','Then I will choose to',uniq(rs.concat(CHOO)).slice(0,4),'What I\'ll choose to do',{max:200})+
+       R.field('s14.first','When I notice that I\'m becoming frustrated, uncertain or stuck in an interpretation, I\'ll first',FIRST,'What I\'ll do first',{max:200})+
+       R.field('s14.examine','I\'ll remind myself to examine',EXAM,'What I\'ll examine',{max:200})+
+       R.field('s14.consider','I\'ll consider',CONS,'What I\'ll consider',{max:200})+
+       R.field('s14.choose','Then I\'ll choose to',uniq(rs.concat(CHOO)).slice(0,4),'What I\'ll choose to do',{max:200})+
        R.field('s14.where','1 situation where I want to practice this plan over the next week is',ss.slice(0,3),'A situation',{max:160})+'</div></div>'},
    enter:function(el,api){var s=el.querySelector('.s14-sent');
      var STEM={'s14.first':/^first\s+/i,'s14.examine':/^(remind myself to\s+)?examine\s+/i,'s14.consider':/^consider\s+/i,'s14.choose':/^(then\s+)?choose to\s+/i};
@@ -3456,7 +3456,7 @@ CALM.module({id:'s14',n:14,title:RES.titles[13],minutes:10,doneTitle:'Phase 2 co
        ['My thinking patterns','#E06287',[['The thinking patterns I want to become more aware of',pats().map(low)],['1 early sign that my perspective may be narrowing',S('s14.sign')]]],
        ['My perspective questions','#8BD3E6',SLOTS.map(function(s){return [s[1],S('s14.'+s[0])]})],
        ['My response options','#6DCDB8',[['Responses I want to practice using more often',resps().map(low)]]],
-       ['My personal plan','#407EC9',[['When I notice that I\'m becoming frustrated, uncertain or stuck in an interpretation, I will first',S('s14.first')],['I will remind myself to examine',S('s14.examine')],['I will consider',S('s14.consider')],['Then I will choose to',S('s14.choose')],['1 situation where I want to practice this plan over the next week',S('s14.where')]]]]};
+       ['My personal plan','#407EC9',[['When I notice that I\'m becoming frustrated, uncertain or stuck in an interpretation, I\'ll first',S('s14.first')],['I\'ll remind myself to examine',S('s14.examine')],['I\'ll consider',S('s14.consider')],['Then I\'ll choose to',S('s14.choose')],['1 situation where I want to practice this plan over the next week',S('s14.where')]]]]};
      el.querySelector('.s14-plan').innerHTML=secs().map(function(sec){return '<section style="--c:'+sec[1]+'"><i></i><div><h3>'+sec[0]+'</h3><dl>'+sec[2].map(function(r){var v=Array.isArray(r[1])?api.text(r[1]):r[1];
        return '<div><dt>'+r[0]+'</dt><dd'+(v?'':' class="none"')+'>'+(v?esc(cap(v)):'Not filled in yet')+'</dd></div>'}).join('')+'</dl></div></section>'}).join('');
      R.keepWire(el,function(){var rows=[];
@@ -3464,7 +3464,7 @@ CALM.module({id:'s14',n:14,title:RES.titles[13],minutes:10,doneTitle:'Phase 2 co
          var has=sec[2].filter(function(r){return Array.isArray(r[1])?r[1].filter(Boolean).length:String(r[1]||'').trim()});if(has.length){rows.push(sec[0]);rows=rows.concat(has)}});
        return R.keepText('My Personal Perspective Flexibility Plan',rows)});
      var paint=function(){var a=vp(S('s14.cResponse').replace(/^then,?\s+/i,'')).replace(/^(choose to|try)\s+/i,'').replace(/[.!?]+$/,'');if(R.symptom(a))a='';api.set('s14.mine',a);
-       api.set('s14.apply','When something challenges my perspective, notice my first interpretation, examine what I know and what I\'m assuming, and consider another reasonable perspective before choosing a response.'+(a?' Then try this: '+a+'.':''))};
+       api.set('s14.apply','When something challenges my perspective, notice my first interpretation, separate what I know from what I\'m assuming and consider another reasonable perspective before choosing a response.'+(a?' Then try this: '+a+'.':''))};
      R.fieldWire(el,api,paint);el.addEventListener('input',paint);paint()}}
 
   ],RES.close(14))
@@ -3579,6 +3579,8 @@ var SIGNDEF=['Difficulty concentrating','More easily frustrated','Unusually tire
 var LING=[['feel','I continue to feel','#8BD3E6'],['mind','My mind stays on','#F1B434'],['behaveWhen','My behavior changes when','#E06287'],['sign','A sign I may need recovery','#6DCDB8']];
 function rail(i){return '<div class="s15-r">'+R.rail(STEPS,{cur:i})+'</div>'}
 function ok(x){return x&&!R.symptom(x)}
+/* a signal read after "When I notice": adjective phrases take "that I'm", -ing phrases take "myself" */
+function sig(n){if(!n)return n;if(/^(unusually|physically|emotionally|mentally|more easily|less patient|overwhelmed|frustrated|tired|drained|exhausted|restless|tense|irritable|anxious|worried|stressed|distracted|overloaded|depleted)\b/i.test(n))return 'that I\'m '+n;if(/^(feeling|becoming|having|withdrawing|replaying|putting|changing|getting|losing|avoiding|rushing|thinking|worrying|focusing|struggling)\b/i.test(n))return 'myself '+n;return n}
 /* what the person chose in 1 area, their own words last */
 function picks(k){var o=arr(G('s15.'+k,[])).slice(),own=String(G('s15.'+k+'Own','')).trim();if(own)o.push(cap(own));return uniq(o)}
 function allPicks(){var o=[];AREAS.forEach(function(a){o=o.concat(picks(a.k))});return uniq(o)}
@@ -3649,7 +3651,7 @@ CALM.module({id:'s15',n:15,title:RES.titles[14],minutes:10,
      '<div class="ar rise">'+around('s15a',true,'A figure with the 4 areas around it: physical, emotional, cognitive and behavioral')+
        '<div class="s15-det"><div class="rz-panel none" aria-live="polite">Tap an area to open it.</div></div></div>'+
      '<div class="bd rise"><p class="soft" data-beat="1">These are examples, not a checklist that everyone should experience. You may notice several signals, 1 signal or something completely different. The important question is whether you recognize a pattern that suggests you may need an opportunity to recover.</p>'+
-       '<p class="soft" data-beat="2">Recovery doesn\'t always mean doing nothing. Research on recovery experiences highlights several ways people may create distance from demanding activities and restore their capacity: mentally disconnecting from ongoing demands, relaxing and reducing stimulation, taking part in an enjoyable or meaningful activity, or spending time on something that provides a sense of choice and control. What helps will depend on the person and the situation, and the first step is recognizing that something may be needed.</p>'+
+       '<p class="soft" data-beat="2">Recovery doesn\'t always mean doing nothing. Research on recovery experiences highlights several ways people may create distance from demanding activities and restore their capacity: mentally disconnecting from ongoing demands, relaxing and reducing stimulation, taking part in an enjoyable or meaningful activity and spending time on something that provides a sense of choice and control. What helps will depend on the person and the situation, and the first step is recognizing that something may be needed.</p>'+
        '<p class="soft" data-beat="2">'+R.preview(STEPS)+' You don\'t need to identify every possible signal. Focus on the patterns you\'ve noticed in your own experience.</p></div></div>',
    enter:function(el,api){var box=el.querySelector('.s15-ar'),bs=box.querySelectorAll('button.c'),det=el.querySelector('.rz-panel'),fig=el.querySelector('.pfig'),seen=arr(api.get('s15.areasSeen',[])),cur=-1;
      var open=function(i,fx){cur=i;var a=AREAS[i];det.classList.remove('none');det.style.setProperty('--c',a.c);
@@ -3678,7 +3680,7 @@ CALM.module({id:'s15',n:15,title:RES.titles[14],minutes:10,
        return '<div class="s15-grp" style="--c:'+a.c+'"><h3><i></i>'+a.name+' signals I noticed</h3><div class="chips" data-chips="s15.'+a.k+'">'+opts.map(function(o){return '<button>'+esc(o)+'</button>'}).join('')+'</div>'+
          '<input type="text" data-save="s15.'+a.k+'Own" placeholder="Something else" aria-label="Another '+a.name.toLowerCase()+' signal" maxlength="80"></div>'}).join('');
      return '<div class="rz-lay st"><div class="hd">'+rail(1)+'<h2 class="rise">Recognize my signals</h2>'+
-     '<p class="lead rise">Think about how you felt during or after '+(exp()?'that experience':'the experience')+'. Choose what you personally recognize, or add your own. You don\'t need to fill in every category.</p></div>'+
+     '<p class="lead rise">Think about how you felt during or after '+(exp()?'that experience':'the experience')+' and choose what you personally recognize, or add your own. You don\'t need to fill in every category.</p></div>'+
      '<div class="ar rise rz-hidem">'+around('s15b',false,'Your signals in the 4 areas, around a figure')+'</div>'+
      '<div class="bd rise s15-groups">'+groups+
        '<p class="dim" style="margin-top:18px">These signals aren\'t a diagnosis, and tiredness, tension or trouble concentrating can have many possible causes. If something is persistent or severe, a qualified healthcare professional can help.</p></div></div>'},
@@ -3690,7 +3692,7 @@ CALM.module({id:'s15',n:15,title:RES.titles[14],minutes:10,
      var sign=allPicks().filter(ok).slice(0,6);if(!sign.length)sign=SIGNDEF;
      var sg={feel:feel,mind:uniq([e?cap(e):'','What happened','The conversation']),behaveWhen:[],sign:sign},
        lab={feel:'After a demanding experience, I sometimes continue to feel',mind:'My mind sometimes continues to focus on',behaveWhen:'I notice changes in my behavior when',sign:'1 sign that I may need recovery is'},
-       ph={feel:'How I continue to feel',mind:'What my mind stays on',behaveWhen:'When I notice it',sign:'A sign'};
+       ph={feel:'How I continue to feel',mind:'What my mind stays on',behaveWhen:'When it happens',sign:'A sign'};
      return '<div class="rz-lay st"><div class="hd">'+rail(2)+'<h2 class="rise">What tends to linger</h2>'+
      '<p class="lead rise">Sometimes the most useful information comes from noticing what continues after the experience ends. Complete any of these.</p></div>'+
      '<div class="ar rise"><div class="s15-lg" role="img" aria-label="Your experience, and what continues after it ends"><p class="xn">'+(e?esc(cap(e)):'The experience')+'</p><div class="x"></div>'+
@@ -3705,7 +3707,7 @@ CALM.module({id:'s15',n:15,title:RES.titles[14],minutes:10,
   {id:'needs',stage:'Practice',cls:'top',
    get html(){var e=exp();
      return '<div class="rz-lay st"><div class="hd">'+rail(3)+'<h2 class="rise">What I may need</h2>'+
-     '<p class="lead rise">Consider what might help after the type of experience you chose. Which of these might be useful? Choose any that fit your circumstances.</p></div>'+
+     '<p class="lead rise">Consider what might help after the type of experience you chose. Choose any of these that might be useful in your circumstances.</p></div>'+
      '<div class="ar rise rz-hidem"><div class="rz-panel none s15-list" aria-live="polite"></div></div>'+
      '<div class="bd rise"><div class="chips" data-chips="s15.helps" role="group" aria-label="What might be useful">'+uniq(arr(G('s15.helps',[])).concat(HELPS)).map(function(h){return '<button>'+esc(h)+'</button>'}).join('')+'</div>'+
        '<input type="text" class="s15-own" data-save="s15.helpsOwn" placeholder="Something else" aria-label="Something else that might be useful" maxlength="80">'+
@@ -3733,7 +3735,7 @@ CALM.module({id:'s15',n:15,title:RES.titles[14],minutes:10,
      '<div class="bd rise">'+R.field('s15.notice','When I notice',sn,'A signal')+R.field('s15.need','it may be a sign that I need',hp,'What I may need')+R.field('s15.action','1 practical action I can consider is',ACT,'A practical action')+'</div></div>'},
    enter:function(el,api){var sent=el.querySelector('.rz-sent'),done=false;
      var paint=function(){var n=low(api.get('s15.notice','')),d=low(api.get('s15.need','')),a=vp(api.get('s15.action',''));
-       sent.innerHTML='When I notice '+(n?'<b>'+esc(n)+'</b>':'...')+', it may be a sign that I need '+(d?'<b>'+esc(d)+'</b>':'...')+'. 1 practical action I can consider is '+(a?'<b>'+esc(a)+'</b>.':'...');
+       sent.innerHTML='When I notice '+(n?esc(sig(n).slice(0,sig(n).length-n.length))+'<b>'+esc(n)+'</b>':'...')+', it may be a sign that I need '+(d?'<b>'+esc(d)+'</b>':'...')+'. 1 practical action I can consider: '+(a?'<b>'+esc(a)+'</b>.':'...');
        if(n&&d&&a&&!done){done=true;api.spark(sent,{n:12,dist:60,colors:['#6DCDB8','#8BD3E6']})}};
      done=!!(low(api.get('s15.notice',''))&&low(api.get('s15.need',''))&&vp(api.get('s15.action','')));
      R.fieldWire(el,api,paint);el.addEventListener('input',paint);paint();paintAround(el)}},
@@ -3748,7 +3750,7 @@ CALM.module({id:'s15',n:15,title:RES.titles[14],minutes:10,
    enter:function(el,api){
      var paint=function(){var n=low(api.get('s15.notice',''));if(R.symptom(n))n='';var a=vp(api.get('s15.action',''));
        if(RES.symptom(a))a='';api.set('s15.mine',a);
-       api.set('s15.apply','Notice what happens after a demanding experience and whether any effects continue. When I notice '+(n||'a sign that I may need recovery')+', '+(a?'try this: '+a+'.':'consider what might help me recover.'))};
+       api.set('s15.apply','Notice what happens after a demanding experience and whether any effects continue. When I notice '+(sig(n)||'a sign that I may need recovery')+', '+(a?'try this: '+a+'.':'consider what might help me recover.'))};
      el.addEventListener('input',paint);paint()}}
 
   ],RES.close(15))
@@ -3876,7 +3878,7 @@ function rows(list){return '<div class="s16-rows">'+list.map(function(r){return 
 function paintRows(el,api,color){el.querySelectorAll('.s16-rows div').forEach(function(d){var v=String(api.get(d.dataset.k,'')||'').trim();d.classList.toggle('on',!!v);d.querySelector('.v').textContent=v?cap(v):'Not filled in yet';if(color&&d.hasAttribute('data-w'))d.style.setProperty('--c',color)})}
 
 CALM.module({id:'s16',n:16,title:RES.titles[15],minutes:10,
-  takeaway:'Recovery isn\'t one-size-fits-all. I can recognize what a demanding experience requires from me, identify the type of recovery that may be helpful, and make intentional choices about how I restore my capacity.',
+  takeaway:'Recovery isn\'t one-size-fits-all. I can recognize what a demanding experience requires from me, identify the type of recovery that may be helpful and make intentional choices about how I restore my capacity.',
   carry:'Your Personal Recovery Menu isn\'t a fixed list. You can update it as you learn more about what helps you in different circumstances.',
   sources:[
     'Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221. https://doi.org/10.1037/1076-8998.12.3.204',
@@ -3986,8 +3988,8 @@ CALM.module({id:'s16',n:16,title:RES.titles[15],minutes:10,
      return '<div class="txt"><h2 class="rise">My personal recovery match</h2>'+
      '<p class="lead rise">Here\'s your menu, matched to what you might notice. Change anything you like.</p>'+
      '<div class="rise">'+R.summary(WAYS.map(function(w){return [w.stem,'s16.'+w.k,0,'Something I can try']}))+'</div>'+
-     '<div class="rise" style="margin-top:22px">'+R.field('s16.pick','The 1 I\'ll choose from my menu over the next 24 hours',opts,'1 recovery experience')+'</div>'+
-     R.challenge('Over the next 24 hours, choose 1 recovery experience from your Personal Recovery Menu. Try to select something that matches what you\'ve been experiencing. Afterward, ask yourself what you were experiencing before the activity, what type of recovery you chose, how you experienced the activity, whether it helped you feel more restored, more engaged or better able to move forward, and whether you\'d use it again in a similar situation. You\'re not trying to prove that an activity works every time. You\'re learning more about what may be helpful for you in different circumstances.')+'</div>'},
+     '<div class="rise" style="margin-top:22px">'+R.field('s16.pick','What I\'ll choose from my menu over the next 24 hours',opts,'1 recovery experience')+'</div>'+
+     R.challenge('Over the next 24 hours, choose 1 recovery experience from your Personal Recovery Menu. Try to select something that matches what you\'ve been experiencing. Afterward, ask yourself what you were experiencing before the activity, what type of recovery you chose, how you experienced the activity and whether it helped you feel more restored, more engaged or better able to move forward. Then ask whether you\'d use it again in a similar situation. You\'re not trying to prove that an activity works every time. You\'re learning more about what may be helpful for you in different circumstances.')+'</div>'},
    enter:function(el,api){
      var paint=function(){var a=vp(api.get('s16.pick',''));if(RES.symptom(a))a='';api.set('s16.mine',a);
        api.set('s16.apply',a?'When I need recovery, try this: '+a+'. Afterward, ask myself whether it matched what I\'d been experiencing and whether I\'d use it again in a similar situation.'
@@ -4079,7 +4081,7 @@ var SIDES={back:{name:'Looking backward',c:'#F1B434',line:'You may find yourself
  fwd:{name:'Looking forward',c:'#E06287',line:'You may find yourself repeatedly thinking about something that hasn\'t happened yet.',ex:['Anticipating a difficult conversation','Worrying about an upcoming decision','Repeatedly imagining possible outcomes','Thinking about everything that could go wrong','Mentally preparing for a situation that isn\'t currently happening']}};
 var PATHS=[{name:'Useful reflection',c:'#6DCDB8',st:['Experience','Understand','Identify next step','Move forward'],up:[0,16,32,48],ls:['Helps me understand what happened','Identifies something I can change','Helps me decide what to do next','Helps me prepare for a future situation']},
  {name:'Repetitive thinking without progress',c:'#F1B434',st:['Experience','Replay','Revisit','Replay'],up:[0,0,0,0],ls:['Replays the same details without new insight','Focuses on things I can\'t currently control','Leaves me feeling stuck without a next step','Repeatedly imagines outcomes without improving preparation']}];
-var STEPS=[['Notice','Recognize that your attention is still connected to a demanding experience.'],['Name','Identify what is continuing to occupy your attention. Is it something that happened, something you anticipate or something unresolved?'],['Decide','Determine whether the concern requires a practical next step, additional information, support, or whether it can be set aside for now.'],['Shift','If no immediate action is needed, choose an appropriate recovery experience from your Personal Recovery Menu.']];
+var STEPS=[['Notice','Recognize that your attention is still connected to a demanding experience.'],['Name','Identify what\'s continuing to occupy your attention. Is it something that happened, something you anticipate or something unresolved?'],['Decide','Determine whether the concern requires a practical next step, additional information or support, or whether it can be set aside for now.'],['Shift','If no immediate action is needed, choose an appropriate recovery experience from your Personal Recovery Menu.']];
 var SIT=['A challenging conversation','A demanding workday','An important decision I made'];
 var GRP=[{k:'past',name:'Thinking about the past',c:'#F1B434',pick:['Replaying a conversation','Thinking about what I should have done differently','Reconsidering a decision','Focusing on something that didn\'t go as planned']},
  {k:'future',name:'Thinking about the future',c:'#E06287',pick:['Anticipating a difficult situation','Worrying about a possible outcome','Preparing for something that hasn\'t happened','Imagining what could go wrong']},
@@ -4107,7 +4109,7 @@ function sug(el,api,key,list,cb){var f=el.querySelector('.rz-f[data-k="'+key+'"]
 function phrase(s){s=low(s).replace(/^about\s+/i,'');return s&&s.length<=70&&!/^I\b/.test(s)&&!/[.?!;:]/.test(s)&&!R.symptom(s)?s:''}
 
 CALM.module({id:'s17',n:17,title:RES.titles[16],minutes:10,
-  takeaway:'I don\'t have to keep carrying every demanding experience after it has ended. I can recognize when stress is lingering, determine whether something needs my attention, and choose an appropriate way to move forward or create distance from it.',
+  takeaway:'I don\'t have to keep carrying every demanding experience after it has ended. I can recognize when stress is lingering, determine whether something needs my attention and choose an appropriate way to move forward or create distance from it.',
   carry:'The objective isn\'t to eliminate every recurring thought. It\'s to develop greater awareness and choice in how you respond.',
   sources:[
     'Brosschot, J. F., Gerin, W., & Thayer, J. F. (2006). The perseverative cognition hypothesis: A review of worry, prolonged stress-related physiological activation, and health. Journal of Psychosomatic Research, 60(2), 113-124. https://doi.org/10.1016/j.jpsychores.2005.06.074',
@@ -4156,7 +4158,7 @@ CALM.module({id:'s17',n:17,title:RES.titles[16],minutes:10,
   {id:'experience',stage:'Practice',cls:'top',
    get html(){var e15=S('s15.experience'),m15=S('s15.mind');
      return '<div class="rz-lay af st"><div class="hd">'+rail(0)+'<h2 class="rise">Identify the experience</h2>'+
-     '<p class="lead rise">Start by recognizing that your attention is still connected to a demanding experience. Identify 1 experience that continued occupying your attention after it ended. Choose an example that feels manageable. You don\'t need to revisit a highly distressing experience.</p></div>'+
+     '<p class="lead rise">Start by recognizing that your attention is still connected to a demanding experience. Identify 1 experience that continued occupying your attention after it ended. Choose an example that feels manageable rather than one that\'s highly distressing.</p></div>'+
      '<div class="ar rise rz-hidem"><div class="s17-map" role="img" aria-label="Your lingering stress map so far">'+[['situation','What happened','#407EC9'],['ended','When it ended','#8BD3E6'],['carried','What stayed with me afterward','#F1B434']].map(function(r){return '<div data-k="'+r[0]+'" style="--c:'+r[2]+'"><i></i><p class="k">'+r[1]+'</p><p class="v"></p></div>'}).join('')+'</div></div>'+
      '<div class="bd rise">'+R.field('s17.situation','What happened?',uniq([e15].concat(SIT)).slice(0,4),'The experience')+R.field('s17.ended','When did the situation end?',[],'Optional')+R.field('s17.carried','What continued occupying my attention afterward?',m15&&!R.symptom(m15)?[m15]:[],'What stayed with me')+
      '<p class="dim" style="margin-top:16px">Brief answers are fine, and you can also reflect privately and leave any of these blank.</p></div></div>'},
@@ -4167,7 +4169,7 @@ CALM.module({id:'s17',n:17,title:RES.titles[16],minutes:10,
   /* ---------- Practice step 2: recognize what is lingering ---------- */
   {id:'lingering',stage:'Practice',cls:'top',
    html:'<div class="txt">'+rail(1)+'<h2 class="rise">Recognize what\'s lingering</h2>'+
-     '<p class="lead rise">Identify what is continuing to occupy your attention. Is it something that happened, something you anticipate or something unresolved? Tap anything you noticed.</p>'+
+     '<p class="lead rise">Identify what\'s continuing to occupy your attention. Is it something that happened, something you anticipate or something unresolved? Tap anything you noticed.</p>'+
      '<div class="rise" style="margin-top:20px">'+GRP.map(function(g){return '<div class="s17-grp" data-g="'+g.k+'" style="--c:'+g.c+'"><h3><i></i>'+g.name+'</h3><div class="chips" data-chips="s17.'+g.k+'">'+g.pick.map(function(x){return '<button>'+x+'</button>'}).join('')+'</div>'+
        '<input type="text" data-save="s17.'+g.k+'Own" placeholder="Other, in your own words" maxlength="120" aria-label="'+g.name+': other, in your own words"></div>'}).join('')+'</div>'+
      '<div class="rise" style="margin-top:24px">'+R.field('s17.most','The part of the experience that continued affecting me most was',[],'Optional')+'</div></div>',
@@ -4179,7 +4181,7 @@ CALM.module({id:'s17',n:17,title:RES.titles[16],minutes:10,
   /* ---------- Practice step 3: determine whether the thinking is helping ---------- */
   {id:'decide',stage:'Practice',cls:'top',
    html:'<div class="txt">'+rail(2)+'<h2 class="rise">Determine whether the thinking is helping</h2>'+
-     '<p class="lead rise">Now determine whether the concern requires a practical next step, additional information, support, or whether it can be set aside for now. Ask yourself:</p>'+
+     '<p class="lead rise">Now determine whether the concern requires a practical next step, additional information or support, or whether it can be set aside for now. Ask yourself:</p>'+
      '<div class="rz-qs rise"><p style="--c:#6DCDB8">Am I gaining new information or understanding from thinking about this?</p><p style="--c:#8BD3E6">Is there something practical I can do about it?</p><p style="--c:#407EC9">Is there information I need before deciding what to do?</p><p style="--c:#F1B434">Am I repeating the same thoughts without moving toward a decision or solution?</p></div>'+
      '<p class="rise" style="margin-top:24px">Select the statement that best describes your experience. More than 1 answer may apply.</p>'+
      '<div class="s17-pick rise" data-chips="s17.status" role="group" aria-label="Statements" style="margin-top:8px">'+STATUS.map(function(x){return '<button data-v="'+esc(x)+'"><i></i><span>'+x+'</span></button>'}).join('')+'</div></div>'},
@@ -4252,7 +4254,7 @@ CALM.module({id:'s17',n:17,title:RES.titles[16],minutes:10,
 RES.frame(18,{label:'Your challenge:',
   checkin:['Think about a recent setback or disappointing experience. It doesn\'t need to be a major event. Choose something manageable that you feel comfortable reflecting on.',
     ['What happened?','How did it affect me?','Do I feel like I\'ve fully moved on from the experience, or am I still carrying some of it?','What\'s 1 way this experience may still be affecting me?'],''],
-  ask:'pause the next time something didn\'t go as planned and ask what happened, what you were carrying from it and what would help you recover enough to take your next step',
+  ask:'pause when something didn\'t go as planned and ask what happened, what you were carrying from it and what would help you recover enough to take your next step',
   reflect:['What recovery experience do I tend to overlook?','Do I usually give myself enough time to recover, or do I rush into the next demand?','What makes it difficult for me to recognize when I need recovery?','What would change if I treated recovery as part of moving forward rather than a delay?','What\'s 1 thing I can do differently after my next setback to support my recovery?']
 });
 var css=`
@@ -4322,7 +4324,7 @@ function sug(el,api,key,list,cb){var f=el.querySelector('.rz-f[data-k="'+key+'"]
   paint()}
 
 CALM.module({id:'s18',n:18,title:RES.titles[17],minutes:10,
-  takeaway:'Recovering after a setback doesn\'t mean giving up or falling behind. It means recognizing what you need, making room for recovery, and choosing an appropriate way to move forward.',
+  takeaway:'Recovering after a setback doesn\'t mean giving up or falling behind. It means recognizing what you need, making room for recovery and choosing an appropriate way to move forward.',
   carry:'You don\'t need to rush. Sometimes recovery takes a short break, and other situations require more time, a change in expectations or support from someone else.',
   sources:[
     'Bonanno, G. A. (2004). Loss, trauma, and human resilience: Have we underestimated the human capacity to thrive after extremely aversive events? American Psychologist, 59(1), 20-28. https://doi.org/10.1037/0003-066X.59.1.20',
@@ -4352,7 +4354,7 @@ CALM.module({id:'s18',n:18,title:RES.titles[17],minutes:10,
   /* ---------- Learn 2: choosing what fits (the 4 recovery experiences) ---------- */
   {id:'fits',stage:'Learn',cls:'top',
    html:'<div class="rz-lay"><div class="hd"><h2 class="rise">Choosing what fits</h2>'+
-     '<p class="lead rise">In previous lessons, you explored 4 types of recovery experiences. The important part is choosing what fits.</p></div>'+
+     '<p class="lead rise">On Day 16, you explored 4 types of recovery experiences. The important part is choosing what fits.</p></div>'+
      '<div class="ar rise"><div class="s18-exp">'+REC.map(function(r){return '<div style="--c:'+r.c+'"><i></i><p class="k">'+r.name+'</p><p class="v">'+r.d+'</p></div>'}).join('')+'</div></div>'+
      '<div class="bd rise"><p class="soft">'+R.preview(STEPS)+' You don\'t need to rush through them. Sometimes recovery takes a short break, and other situations require more time, a change in expectations or support from someone else.</p></div></div>'},
 
@@ -4408,7 +4410,7 @@ CALM.module({id:'s18',n:18,title:RES.titles[17],minutes:10,
      '<p class="lead rise">Look at the recovery plan you created. Change anything you like.</p>'+
      '<div class="rise">'+R.summary([['The setback or disappointing experience','s18.setback',0,'What happened'],['The part that affected me most','s18.most',0,'Optional'],['1 specific action that might help me recover','s18.action',0,'A recovery action'],['1 manageable next step','s18.next',0,'A next step']])+'</div>'+
      '<div class="rise" style="margin-top:20px">'+R.field('s18.by','After a setback, I can support my recovery by',BY,'1 action I\'m willing to try')+'</div>'+
-     R.challenge('The next time something doesn\'t go as planned, try not to automatically push through or immediately abandon the situation. Pause long enough to ask: what happened, what am I carrying from it, and what would help me recover enough to take my next step?')+'</div>',
+     R.challenge('The next time something doesn\'t go as planned, try not to automatically push through or immediately abandon the situation. Pause long enough to ask: what happened, what am I carrying from it and what would help me recover enough to take my next step?')+'</div>',
    enter:function(el,api){
      var paint=function(){var b=vp(low(S('s18.by')).replace(/^by\s+/i,''));if(R.symptom(b))b='';api.set('s18.mine',b);
        api.set('s18.apply','When something doesn\'t go as planned, pause long enough to ask what happened, what I\'m carrying from it and what would help me recover enough to take my next step'+(b?(/^\w+ing\b/.test(b)?', and support my recovery by '+b+'.':', and try this: '+b+'.'):'.'))};
@@ -4552,7 +4554,7 @@ function sugg(el,api,key,list,cb){var f=el.querySelector('.rz-f[data-k="'+key+'"
   paint()}
 
 CALM.module({id:'s19',n:19,title:RES.titles[18],minutes:10,
-  takeaway:'Recovery doesn\'t have to wait until every responsibility is finished. I can prioritize what matters, make realistic adjustments, and create opportunities to restore my capacity along the way.',
+  takeaway:'Recovery doesn\'t have to wait until every responsibility is finished. I can prioritize what matters, make realistic adjustments and create opportunities to restore my capacity along the way.',
   carry:'It doesn\'t need to be a major change. The goal is to practice making room for recovery before everything is finished.',
   sources:[
     'Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221. https://doi.org/10.1037/1076-8998.12.3.204',
@@ -4589,7 +4591,7 @@ CALM.module({id:'s19',n:19,title:RES.titles[18],minutes:10,
        '<div class="s19-mv" data-req="x" role="group" aria-label="What can happen to a responsibility">'+MOVES.map(function(m,i){return '<button type="button" data-i="'+i+'" style="--c:'+m[2]+'" aria-pressed="false"><i></i><span>'+m[0]+'</span></button>'}).join('')+'</div></div>'+
      '<div class="bd rise"><p class="soft">Not every responsibility can be changed, and people don\'t all have the same control over their schedule, workload or environment.</p>'+
        '<p class="soft" data-beat="1">The same applies to recovery. You may not have an entire afternoon available, but you might be able to create a short period of mental distance, take a walk or intentionally protect time at the end of the day.</p>'+
-       '<div data-beat="2"><p class="soft">Remember the 4 recovery experiences from Day 16:</p><div class="rz-qs sm" style="margin-top:.85em"><p style="--c:#407EC9">Detach: create mental distance from ongoing demands</p><p style="--c:#8BD3E6">Relax: choose an activity that helps reduce demands and settle</p><p style="--c:#6DCDB8">Engage: participate in something meaningful or different from your usual responsibilities</p><p style="--c:#F1B434">Choose: make an intentional decision about how you use your available time</p></div></div>'+
+       '<div data-beat="2"><p class="soft">Remember the 4 recovery experiences from Day 16:</p><div class="rz-qs sm" style="margin-top:.85em"><p style="--c:#407EC9">Detach: create mental distance from ongoing demands</p><p style="--c:#8BD3E6">Relax: choose an activity that helps you reduce demands and settle</p><p style="--c:#6DCDB8">Engage: participate in something meaningful or different from your usual responsibilities</p><p style="--c:#F1B434">Choose: make an intentional decision about how you use your available time</p></div></div>'+
        '<p class="soft" data-beat="2">Recovery can happen in different ways and across different time periods. The important thing is to identify what\'s realistic and appropriate for your situation.</p>'+
        '<p class="soft" data-beat="2">'+R.preview(STEPS)+' The purpose isn\'t to do everything perfectly. It\'s to make more intentional decisions about how you use your time and energy.</p></div></div>',
    enter:function(el,api){var day=el.querySelector('.s19-day'),bl=day.querySelectorAll('i[data-i]'),rc=day.querySelector('.rc'),box=el.querySelector('.s19-mv'),bs=box.querySelectorAll('button'),seen=arr(api.get('s19.moved',[]));
@@ -4601,13 +4603,13 @@ CALM.module({id:'s19',n:19,title:RES.titles[18],minutes:10,
   /* ---------- Practice step 1: prioritize ---------- */
   {id:'prioritize',stage:'Practice',cls:'top',
    html:'<div class="rz-lay st"><div class="hd">'+rail(0)+'<h2 class="rise">What needs my attention?</h2>'+
-     '<p class="lead rise">Think about a typical day or week when your responsibilities feel demanding, and write down 3 responsibilities currently taking up your time or energy. Choose manageable ones, from any part of your life.</p></div>'+
+     '<p class="lead rise">Think about a typical day or week when your responsibilities feel demanding, and write down 3 responsibilities currently taking up your time or energy. Choose manageable ones from any part of your life.</p></div>'+
      '<div class="ar rise rz-hidem">'+map()+'</div>'+
      '<div class="bd rise"><div class="chips s19-sug" role="group" aria-label="Examples you can tap to add">'+RESP.map(function(x){return '<button type="button" aria-pressed="false">'+x+'</button>'}).join('')+'</div>'+
        '<div class="s19-rs" style="margin-top:14px">'+[1,2,3].map(function(n){return R.field('s19.resp'+n,'',[],'Responsibility '+n,{aria:'Responsibility '+n,max:90})}).join('')+'</div>'+
        '<p class="s19-sub">Now identify what genuinely needs your attention, and separate immediate responsibilities from things that can wait. For each one, consider:</p>'+
        '<div class="rz-qs sm"><p>Does this need my attention today?</p><p>Is there a real deadline or consequence if it waits?</p><p>Is it important, or does it simply feel urgent?</p></div>'+
-       '<div class="s19-sort">'+[1,2,3].map(function(n){return '<div class="r" data-n="'+n+'"><i></i><p class="nm"></p><div class="chips seg" data-chips="s19.when'+n+'" data-single role="group" aria-label="Responsibility '+n+'"><button data-v="now">Needs attention now</button><button data-v="wait">Can wait</button></div></div>'}).join('')+'</div>'+
+       '<div class="s19-sort">'+[1,2,3].map(function(n){return '<div class="r" data-n="'+n+'"><i></i><p class="nm"></p><div class="chips seg" data-chips="s19.when'+n+'" data-single role="group" aria-label="Responsibility '+n+'"><button data-v="now">Needs my attention now</button><button data-v="wait">Can wait</button></div></div>'}).join('')+'</div>'+
        '<p class="dim" style="margin-top:16px">You can leave any of these blank and simply think them through.</p></div></div>',
    enter:function(el,api){var inps=[1,2,3].map(function(n){return el.querySelector('[data-save="s19.resp'+n+'"]')}),bs=el.querySelectorAll('.s19-sug button'),rows=el.querySelectorAll('.s19-sort .r');
      var paint=function(){bs.forEach(function(b){var t=b.textContent.trim().toLowerCase(),on=inps.some(function(i){return i.value.trim().toLowerCase()===t});b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -4636,7 +4638,7 @@ CALM.module({id:'s19',n:19,title:RES.titles[18],minutes:10,
   /* ---------- Practice step 3: make room ---------- */
   {id:'room',stage:'Practice',cls:'top',
    html:'<div class="rz-lay st"><div class="hd">'+rail(2)+'<h2 class="rise">Where can recovery fit?</h2>'+
-     '<p class="lead rise">Identify a realistic opportunity for recovery that fits your current circumstances. Choose 1 recovery opportunity that fits your current schedule.</p></div>'+
+     '<p class="lead rise">Identify a realistic opportunity for recovery that fits your current circumstances and schedule.</p></div>'+
      '<div class="ar rise">'+map('strip')+'</div>'+
      '<div class="bd rise"><div class="s19-opt" data-chips="s19.recovery" data-single role="group" aria-label="The 4 recovery experiences">'+REC.map(function(r){return '<button data-v="'+r.name+'"><b>'+r.name+'</b><span>'+r.line+'</span></button>'}).join('')+'</div>'+
        '<div style="margin-top:22px">'+R.field('s19.room','My recovery opportunity',[],'What I\'ll make room for')+
@@ -4677,7 +4679,7 @@ CALM.module({id:'s19',n:19,title:RES.titles[18],minutes:10,
        var a=vp(S('s19.adjust')),r=vp(S('s19.room'));if(R.symptom(a))a='';if(R.symptom(r))r='';
        var f=S('s19.adjustFor'),fr=f?low(resp(f)):'';if(a&&fr&&!R.symptom(fr)&&fr.length<=60)a=a+' ('+fr+')';
        api.set('s19.mine',a||r);
-       api.set('s19.apply','Make 1 intentional adjustment to my responsibilities and 1 intentional opportunity for recovery, before everything is finished.'+(a?' For the adjustment, try this: '+a+'.':'')+(r?' For recovery, try this: '+r+'.':''));
+       api.set('s19.apply','Make 1 intentional adjustment to my responsibilities and 1 intentional opportunity for recovery before everything is finished.'+(a?' For the adjustment, try this: '+a+'.':'')+(r?' For recovery, try this: '+r+'.':''));
        paintMap(el)};
      R.fieldWire(el,api,paint);el.addEventListener('input',paint);paint();ready=true}}
 
@@ -4692,7 +4694,7 @@ CALM.module({id:'s19',n:19,title:RES.titles[18],minutes:10,
 RES.frame(20,{label:'Your challenge for the next few days:',
   checkin:['Think about a recent situation that felt difficult to manage.',
     ['Did I try to handle the situation independently?','Did I consider reaching out to someone?','Was there a type of support that might have made the experience easier to manage?','When I\'m dealing with something difficult, how likely am I to ask someone for support?'],''],
-  ask:'notice 1 situation where you might normally try to handle everything independently, and consider whether reaching out to someone appropriate could help',
+  ask:'notice 1 situation where you might normally try to handle everything independently and consider whether reaching out to someone appropriate could help',
   reflect:['Which type of support do I find easiest to ask for?','Which type do I tend to avoid?','Do I sometimes assume that asking for help means I can\'t handle something?','Am I clear about what I need when I reach out?','Are there people or resources I could connect with before a situation becomes more difficult?','What\'s 1 barrier that makes it difficult for me to ask for support, and what could help me move past it?']
 });
 var css=`
@@ -4760,7 +4762,7 @@ var TYPES=[{k:'Emotional',c:'#8BD3E6',name:'Emotional support',line:'Sometimes y
   who:['A trusted friend or family member','A colleague or mentor'],say:'I\'ve had a difficult week. Would you have some time to talk? I could really use someone to listen.'},
  {k:'Practical',c:'#6DCDB8',name:'Practical support',line:'Sometimes the most helpful thing is assistance with something specific.',
   ex:['Asking someone to help with a responsibility','Requesting additional time or flexibility','Asking a colleague or family member to share a task'],need:'I need help with a specific responsibility.',
-  who:['A trusted friend or family member','A colleague or mentor','A community resource'],say:'I\'m feeling stretched with everything I have going on. Would you be able to help me with this 1 responsibility?'},
+  who:['A trusted friend or family member','A colleague or mentor','A community resource'],say:'I\'m feeling stretched with everything I have going on. Would you be able to help me with this particular responsibility?'},
  {k:'Informational',c:'#F1B434',name:'Informational support',line:'Sometimes you need information, guidance or another perspective.',
   ex:['Asking someone with relevant experience for advice','Getting clarification about a situation','Speaking with a mentor, coach or knowledgeable colleague'],need:'I need advice, clarification or another perspective.',
   who:['A colleague or mentor','A coach or community resource'],say:'I\'m working through a challenging decision. Could I get your perspective on something?'},
@@ -4839,7 +4841,7 @@ CALM.module({id:'s20',n:20,title:RES.titles[19],minutes:10,
   /* ---------- Practice step 1: notice ---------- */
   {id:'notice',stage:'Practice',cls:'top',
    html:'<div class="rz-lay st"><div class="hd">'+rail(0)+'<h2 class="rise">When might I need support?</h2>'+
-     '<p class="lead rise">Recognize when a situation feels difficult to manage independently or when your usual strategies aren\'t enough. Think about situations in which your usual recovery strategies may not be enough, and write down 1 or 2 in which you may benefit from additional support.</p></div>'+
+     '<p class="lead rise">Recognize when a situation feels difficult to manage independently or when your usual strategies aren\'t enough. Write down 1 or 2 situations in which you may benefit from additional support.</p></div>'+
      '<div class="ar rise rz-hidem">'+map()+'</div>'+
      '<div class="bd rise">'+R.field('s20.when1','A situation where I may benefit from support',WHEN,'A situation')+R.field('s20.when2','Another situation',[],'Optional')+
        '<p class="dim" style="margin-top:16px">You don\'t need to share this information with anyone. This is a personal planning exercise, and you can keep your answers brief or simply think them through.</p></div></div>',
@@ -4917,7 +4919,7 @@ CALM.module({id:'s20',n:20,title:RES.titles[19],minutes:10,
 RES.frame(21,{label:'Your challenge for the next demanding period, lingering stress or setback:',
   checkin:['Think about the past several days.',
     ['Have I become more aware of when I need recovery?','Have I identified activities that help me restore my energy?','Have I recognized any responsibilities or demands that make recovery difficult?','Have I considered when reaching out for support might be helpful?','What\'s the most useful thing I\'ve learned about my own recovery needs?'],''],
-  ask:'keep your Personal Resilience and Recovery Plan somewhere accessible and use it as a starting point the next time you experienced a demanding period, lingering stress or a setback',
+  ask:'keep your Personal Resilience and Recovery Plan somewhere accessible and use it as a starting point whenever you faced a demanding period, lingering stress or a setback',
   reflect:['Which recovery signals am I most likely to overlook?','Which recovery activities are easiest for me to use?','Which ones do I need to make more intentional?','What makes it difficult to prioritize recovery alongside my responsibilities?','Am I comfortable reaching out for support when I need it?','Does my plan reflect my actual circumstances and resources?','What\'s 1 change I can make to my current recovery habits that would help me respond more intentionally to future challenges?']
 });
 var css=`
@@ -5076,7 +5078,7 @@ var CON=[{k:'Emotional',name:'Emotional support',q:'who could listen or help me 
  {k:'Informational',name:'Informational support',q:'who could provide guidance, feedback or another perspective?',sug:['A colleague or mentor','A coach or community resource']},
  {k:'Professional',name:'Professional support',q:'what qualified professional or resource could I consider contacting if I need additional help?',sug:['A healthcare provider','A licensed mental health professional']}];
 /* EXPERIENCE step 5: the doc's 5 statements. Fallbacks come from Days 15, 19 and 20. */
-var RESP=[{k:'notice',stem:'When I notice my early recovery signals, I will',ph:'What I\'ll do',sug:['Take a short break','Allow myself more time to recover','Create distance from a stressful situation']},
+var RESP=[{k:'notice',stem:'When I notice my early recovery signals, I\'ll',ph:'What I\'ll do',sug:['Take a short break','Allow myself more time to recover','Create distance from a stressful situation']},
  {k:'activity',stem:'1 recovery activity I can use is',ph:'A recovery activity',sug:[]},
  {k:'adjust',stem:'1 adjustment I can make to my responsibilities is',ph:'An adjustment',sug:['Simplifying a task','Asking someone for help','Setting a reasonable boundary']},
  {k:'support',stem:'If I need additional support, I can',ph:'What I can do',sug:['Reach out to someone I trust','Ask for help with 1 specific responsibility','Connect with a qualified professional']},
@@ -5084,7 +5086,7 @@ var RESP=[{k:'notice',stem:'When I notice my early recovery signals, I will',ph:
 var SHORT=[['Physical','Emotional','Cognitive','Behavioral'],['Detach','Relax','Engage','Choose'],['Simplify','Reschedule or approach differently','Practical help','Boundary'],['Emotional','Practical','Informational','Professional']];
 var KEYS=[SIG.map(function(s){return 's21.'+s.k}),REST.map(function(s){return 's21.'+s.k}),ADJ.map(function(s){return 's21.'+s.k}),CON.map(function(s){return 's21.who'+s.k})];
 var RKEYS=RESP.map(function(r){return 's21.'+r.k});
-var CHALLENGE='Keep your Personal Resilience and Recovery Plan somewhere accessible. The next time you experience a demanding period, lingering stress, or a setback, use the plan as a starting point. You don\'t need to use every strategy. Identify what the situation requires, choose an appropriate response, and adjust as needed.';
+var CHALLENGE='Keep your Personal Resilience and Recovery Plan somewhere accessible. The next time you experience a demanding period, lingering stress or a setback, use the plan as a starting point. You don\'t need to use every strategy. Identify what the situation requires, choose an appropriate response and adjust as needed.';
 
 function ok(x){return typeof x==='string'&&!!x.trim()&&!R.symptom(x)}
 function rail(i){return R.rail(STEPS,{cur:i})}
@@ -5133,7 +5135,7 @@ function cross(o){o=o||{};var tag=o.tap?'button':'div';
 /* the current area's 4 rows under the cross, filling in as the person types (desktop) */
 function live(i){return '<div class="s21-live" style="--c:'+AREAS[i].c+'">'+SHORT[i].map(function(l,k){return '<div data-k="'+KEYS[i][k]+'"><i></i><p class="k">'+l+'</p><p class="v"></p></div>'}).join('')+'</div>'}
 function adj(mini){var L={simplify:'Simplified',reschedule:'Rescheduled or approached differently',help:'Shared with practical help',boundary:'A boundary that protects recovery'};
-  return '<div class="s21-ad'+(mini?' mini':'')+'" role="img" aria-label="Your responsibilities as capsules that change as you fill in each answer: shorter when simplified, later when rescheduled, joined by a second capsule when shared, and a separate capsule for a boundary">'+
+  return '<div class="s21-ad'+(mini?' mini':'')+'" role="img" aria-label="Your responsibilities as capsules that change as you fill in each answer: shorter when simplified, later when rescheduled, joined by a second capsule when shared and with a separate capsule for a boundary">'+
     ADJ.map(function(a){return '<div class="rw" data-m="'+a.k+'" data-k="s21.'+a.k+'"><div class="ln"><i class="a"></i>'+(a.k==='help'?'<i class="b"></i>':'')+'</div><p>'+L[a.k]+'</p></div>'}).join('')+'</div>'}
 function art(i){return '<div class="ar rise rz-hidem">'+(i===2?adj():cross({cur:i}))+live(i)+'</div>'}
 function head(i,h,lead,extra){return '<div class="hd">'+rail(i)+'<div class="s21-mini" aria-hidden="true">'+(i===2?adj(true):cross({mini:true,cur:i}))+'</div><h2 class="rise">'+h+'</h2><p class="lead rise">'+lead+'</p>'+(extra||'')+'</div>'}
@@ -5164,7 +5166,7 @@ function lbl(t){return '<i></i><span>'+t+'</span>'}
 function plainEnd(s){return String(s||'').trim().replace(/[.!?]+$/,'')}
 
 CALM.module({id:'s21',n:21,title:RES.titles[20],minutes:10,doneTitle:'Phase 3 complete',
-  takeaway:'I don\'t need 1 perfect recovery strategy. I can recognize what\'s happening, choose what I need, adjust my approach, and seek support when appropriate.',
+  takeaway:'I don\'t need 1 perfect recovery strategy. I can recognize what\'s happening, choose what I need, adjust my approach and seek support when appropriate.',
   carry:'You can revisit and update your plan as your needs change. Next comes Respond: applying resilience under greater demands.',
   sources:[
     'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591-612. https://doi.org/10.1177/1745691613504116',
@@ -5200,7 +5202,7 @@ CALM.module({id:'s21',n:21,title:RES.titles[20],minutes:10,doneTitle:'Phase 3 co
      '<p class="lead rise">The goal isn\'t to create a perfect plan or predict every difficult situation you may encounter. It\'s to create something practical that helps you answer 4 important questions. Open each area of the plan.</p></div>'+
      '<div class="ar rise">'+cross({tap:true})+'<div class="s21-det"><div class="rz-panel none" aria-live="polite">Tap an area to open it.</div></div></div>'+
      '<div class="bd rise"><p class="soft" data-beat="1">These 4 areas create a flexible plan you can use across different circumstances. Your plan doesn\'t need to be followed in a fixed order, so you can start with whichever area is most relevant to your current situation.</p>'+
-       '<p class="soft" data-beat="1">Today, you\'ll create a personal plan you can return to when you need it. '+R.preview(STEPS)+' The last step brings the 4 areas together.</p></div></div>',
+       '<p class="soft" data-beat="1">You\'ll create a personal plan you can return to when you need it. '+R.preview(STEPS)+' The last step brings the 4 areas together.</p></div></div>',
    enter:function(el,api){var x=el.querySelector('.s21-x'),bs=x.querySelectorAll('.arm'),pan=el.querySelector('.s21-det .rz-panel'),seen=arr(api.get('s21.seenAreas',[]));
      var paint=function(cur){bs.forEach(function(b,j){var s=seen.indexOf(j)>-1;b.classList.toggle('seen',s);b.classList.toggle('cur',j===cur);b.setAttribute('aria-pressed',j===cur);b.querySelectorAll('.sg i').forEach(function(i){i.classList.toggle('on',s)})});
        x.classList.toggle('all',seen.length>=4);if(seen.length>=4)x.setAttribute('data-ok','');api.check()};
@@ -5228,7 +5230,7 @@ CALM.module({id:'s21',n:21,title:RES.titles[20],minutes:10,doneTitle:'Phase 3 co
   {id:'restore',stage:'Practice',cls:'top',
    get html(){var had=false;
      REST.forEach(function(r){var d=restDirect(r);if(d.length){if(G('s21.'+r.k)===undefined)had=true;pre('s21.'+r.k,cap(d[0]))}});
-     return '<div class="rz-lay st">'+head(1,'My recovery options','Identify activities that may help you recover. Detach means creating mental distance, Relax means reducing demands and settling, Engage means taking part in something meaningful or different, and Choose means making intentional decisions about your time.',
+     return '<div class="rz-lay st">'+head(1,'My recovery options','Identify activities that may help you recover. Detach means creating mental distance, Relax means reducing demands and settling, Engage means taking part in something meaningful or different and Choose means making intentional decisions about your time.',
        had?'<p class="soft rise">Your Recovery Menu from earlier this phase is already filled in where it fits. Change anything that doesn\'t.</p>':'')+
      art(1)+
      '<div class="bd rise">'+REST.map(function(r){return wrap(AREAS[1].c,R.field('s21.'+r.k,lbl(r.name+': '+r.q),uniq(chip(restMine(r)).slice(0,3).concat(r.sug)).slice(0,5),'An activity or experience',{max:200}))}).join('')+'</div></div>'},
@@ -5461,7 +5463,7 @@ CALM.module({id:'s22',n:22,title:RES.titles[21],minutes:10,
      '<p class="lead rise">You\'ve already developed plans for the first 3 abilities. The Respond phase brings those abilities together with intentional action.</p>'+
      '<p class="rise">Each ability asks its own question. Tap each.</p></div>'+
      '<div class="ar rise s22-two">'+R.rail(ABIL,{tap:true})+'</div>'+
-     '<div class="bd rise"><p class="soft">You don\'t have to use all 4. You may need 1, several or a different starting point depending on the circumstances. The goal is to make a response that fits the situation rather than automatically repeating the same reaction.</p>'+
+     '<div class="bd rise"><p class="soft">You don\'t have to use all 4. You may need 1, several or a different starting point depending on the circumstances. The goal is to choose a response that fits the situation rather than automatically repeating the same reaction.</p>'+
      '<p class="soft">'+R.preview(STEPS)+'</p></div></div>',
    enter:function(el,api){R.railWire(el,api,ABIL)}},
 
@@ -5491,10 +5493,10 @@ CALM.module({id:'s22',n:22,title:RES.titles[21],minutes:10,
      '<p class="lead rise">Ask yourself these questions about the situation. Answer the ones that help and leave the rest.</p></div>'+
      '<div class="ar rise"><div class="s22-reach" aria-hidden="true">'+[['control','What I can directly control','42%','#6DCDB8'],['influence','What I can influence','70%','#8BD3E6'],['outside','Outside my control right now','100%','#407EC9']].map(function(r){
        return '<div data-k="'+r[0]+'" style="--w:'+r[2]+';--c:'+r[3]+'"><i></i><p class="k">'+r[1]+'</p><p class="v"></p></div>'}).join('')+'</div>'+
-       '<p class="soft" style="margin-top:22px;max-width:470px">Remember: not everything is within your influence, and that doesn\'t mean you\'re responsible for the outcome.</p></div>'+
+       '<p class="soft" style="margin-top:22px;max-width:470px">Remember: not everything is within your influence, and you aren\'t responsible for what\'s outside it.</p></div>'+
      '<div class="bd rise">'+R.field('s22.control','What can I directly control?',[],'Something I can directly control',{max:200})+
        R.field('s22.influence','What can I influence?',[],'Something I can influence',{max:200})+
-       R.field('s22.outside','What is outside my control right now?',[],'Something outside my control',{max:200})+
+       R.field('s22.outside','What\'s outside my control right now?',[],'Something outside my control',{max:200})+
        R.field('s22.need','Is there information or support I need?',[],'Optional',{max:200})+'</div></div>',
    enter:function(el,api){var ds=el.querySelectorAll('.s22-reach div'),was={};
      var paint=function(){ds.forEach(function(d){var k=d.dataset.k,v=S('s22.'+k);d.classList.toggle('on',!!v);d.querySelector('.v').textContent=v||'Not filled in yet';
@@ -5553,7 +5555,7 @@ RES.frame(23,{
   checkin:['Think about a recent situation when you felt pressure to respond or make a decision quickly.',
     ['What made the situation feel urgent?','Did I act immediately, hesitate or become overwhelmed?','Looking back, what was the most important thing that needed my attention?'],
     'Simply notice your usual response pattern.'],
-  ask:'look for 1 ordinary situation where you felt rushed or pressured, ask what mattered most right now if circumstances allowed, and choose 1 appropriate next step',
+  ask:'look for 1 ordinary situation where you felt rushed or pressured, ask what mattered most in that moment, if circumstances allowed, then choose 1 appropriate next step',
   reflect:['When I feel pressured to act quickly, what would help me avoid becoming reactive or overwhelmed?','Can I identify what matters most and choose 1 reasonable next step when time is limited?']
 });
 var css=`
@@ -5633,7 +5635,7 @@ function planHTML(cur){return '<div class="s23-card s23-plan" role="img" aria-la
 function planPaint(el){PLAN.forEach(function(p){put(el.querySelector('.s23-plan [data-r="'+p[0]+'"] .v'),S('s23.'+p[0]),'Not filled in yet')})}
 
 CALM.module({id:'s23',n:23,title:RES.titles[22],minutes:10,
-  takeaway:'I don\'t need to solve everything at once. I can identify what matters most, take 1 appropriate step, and adjust as the situation develops.',
+  takeaway:'I don\'t need to solve everything at once. I can identify what matters most, take 1 appropriate step and adjust as the situation develops.',
   carry:'Sometimes the right response is immediate action. Other times, the most useful decision is to clarify a priority, ask a question or recognize that something can wait.',
   sources:[
     'Keinan, G. (1987). Decision making under stress: Scanning of alternatives under controllable and uncontrollable threats. Journal of Personality and Social Psychology, 52(3), 639-644. https://doi.org/10.1037/0022-3514.52.3.639',
@@ -5857,7 +5859,7 @@ var SIT=['A disagreement with a colleague','A misunderstanding with a friend','A
 var FEEL=['Frustrated','Defensive','Disappointed','Uncomfortable'];
 var IMPULSE=['Defend myself','Prove a point','Withdraw from the conversation','Respond defensively'];
 var OPTS=['Clarify a misunderstanding','Express a concern','Listen to the other person\'s perspective','Work toward a practical solution','Establish or reinforce a boundary','Take time before continuing the conversation','Seek support'];
-var STEMS=['I would like to better understand','What I want to communicate is','1 thing I need in this situation is','A boundary I may need to establish is','Before continuing this conversation, I need'];
+var STEMS=['I\'d like to better understand','What I want to communicate is','1 thing I need in this situation is','A boundary I may need to establish is','Before continuing this conversation, I need'];
 var PAT=['Become defensive when I feel misunderstood','Assume I know what another person is thinking','Focus more on being right than understanding the issue','Avoid difficult conversations','Agree with others even when something doesn\'t feel right','Continue a conversation when taking a break would be more helpful'];
 var REM=['Recognize my reaction before acting on it','Ask a question rather than make an assumption','Consider their perspective without abandoning my own','Take time before continuing the conversation'];
 var SAFE='In situations involving intimidation, coercion, abuse or immediate safety concerns, your personal safety and appropriate professional or emergency support take priority over trying to resolve the interaction through communication.';
@@ -6009,7 +6011,7 @@ CALM.module({id:'s24',n:24,title:RES.titles[23],minutes:10,
      R.challenge('The next time an interaction with someone feels frustrating, uncomfortable or difficult, give yourself a moment, if you can, to recognize your reaction before acting on it. Consider what you know, what you\'re assuming and what the other person might be concerned about, then choose how you want to communicate. Not every interaction needs to be resolved immediately, and taking time before continuing a conversation can be the right response.')+'</div>',
    enter:function(el,api){
      var paint=function(){var t=tail(S('s24.response'));api.set('s24.mine',t[1]);
-       api.set('s24.apply','When an interaction feels frustrating or difficult, recognize my reaction, consider what I know and what I might be assuming, and choose how I want to communicate.'+(t[0]?' Then try this: '+t[0]:''))};
+       api.set('s24.apply','When an interaction feels frustrating or difficult, recognize my reaction, consider what I know and what I might be assuming, then choose how I want to communicate.'+(t[0]?' Try this: '+t[0]:''))};
      R.fieldWire(el,api,paint);el.addEventListener('input',paint);paint()}}
 
   ],RES.close(24))
@@ -6024,7 +6026,7 @@ RES.frame(25,{
   checkin:['Think about a recent situation when something didn\'t go according to plan.',
     ['What was I expecting to happen?','What changed?','How did I respond?','Did I try to maintain the original plan, or did I adjust?'],
     'Notice whether unexpected changes tend to make you more flexible, frustrated, uncertain or determined to keep going. There\'s no right or wrong response, so simply recognize your pattern.'],
-  ask:'notice 1 situation where your plans needed to change, ask what still mattered and what needed to change, and choose 1 realistic adjustment',
+  ask:'notice 1 situation where your plans needed to change, ask what still mattered and what needed to change, then choose 1 realistic adjustment',
   reflect:['Where in my life might I benefit from separating what I want to accomplish from the original plan I created to accomplish it?','Can I recognize what has changed, identify what still matters and adjust my next step?']
 });
 var css=`
@@ -6252,7 +6254,7 @@ RES.frame(26,{label:'Your challenge:',
   checkin:['Think about a decision you\'re currently facing or 1 you\'ve recently made. It could be related to work, relationships, responsibilities, personal goals or another area of your life.',
     ['What makes this decision feel important?','Am I worried about making the wrong choice?','Do I feel pressure to decide quickly?','Am I struggling to choose between different options?'],
     'Simply notice how you tend to respond when a decision feels consequential.'],
-  ask:'use Pause, Assess, Adjust, Check the next time a decision felt important or uncertain, and choose a reasonable next step without requiring complete certainty',
+  ask:'use Pause, Assess, Adjust, Check when a decision felt important or uncertain, then choose a reasonable next step without requiring complete certainty',
   reflect:['What would change if I focused on making a thoughtful decision rather than trying to guarantee the perfect outcome?','Can I clarify what matters, compare realistic options and choose a reasonable next step without requiring complete certainty?']
 });
 var css=`
@@ -6370,14 +6372,14 @@ var CAPS=['When a decision feels important, we may become focused on finding the
 var THOUGHT=['Recognizing what matters','Considering the information available','Evaluating realistic options','Choosing a reasonable path'];
 var OUTW=[18,42,26,54,14,32,46,20,38,24,50,16,30];
 /* The anchor from Day 2, with what each step means in today's exercise (the doc's own CLARIFY, COMPARE, CHOOSE and REVIEW, and its step 3). */
-var TODAY=['notice what\'s influencing your decision, like pressure to choose, a focus on what you might lose, or fear, frustration or excitement. Recognize those emotions without dismissing them.',
+var TODAY=['notice what\'s influencing your decision, such as pressure to choose or a focus on what you might lose, along with any fear, frustration or excitement. Recognize those emotions without dismissing them.',
  'clarify the decision that actually needs to be made, then compare your realistic options: their benefits and disadvantages, what you know, what remains uncertain and how each fits your priorities.',
  'choose the most reasonable next step based on what you know and what matters. Sometimes that\'s a final decision, and other times it\'s gathering essential information, asking for guidance or setting a deadline to decide.',
  'decide what would cause you to reconsider. Decisions can be revisited when important new information becomes available or circumstances change.'];
 var STEPS=R.anchor,WIRE=R.anchor.map(function(s,i){return [s[0],s[1]+' <span style="color:#fff">Today: '+TODAY[i]+'</span>']});
 var RC=['#407EC9','#6DCDB8','#8BD3E6','#6DCDB8'];
 /* LEARN: the doc's work opportunity example, 1 line per step */
-var EXL=['Rather than focusing only on whether the opportunity feels exciting or intimidating, you notice both and take a moment.',
+var EXL=['Rather than focusing only on whether the opportunity feels exciting or intimidating, I notice both and take a moment.',
  'I need to decide whether to pursue this opportunity. I\'ll consider the responsibilities, compensation, growth potential, work-life demands and the information I still need.',
  'I\'ll identify the most important unanswered questions and decide whether to move forward based on what I learn.',
  'I\'ll reassess if new information changes the opportunity or my priorities.'];
@@ -6433,7 +6435,7 @@ CALM.module({id:'s26',n:26,title:RES.titles[25],minutes:10,
   {id:'certain',stage:'Learn',cls:'top',hint:'Try both ways',
    html:'<div class="rz-lay"><div class="hd"><h2 class="rise">A thoughtful decision doesn\'t require complete certainty</h2>'+
      '<p class="lead rise">Some decisions are easy, and others feel much more complicated. When a decision feels important, it\'s natural to want certainty, but important decisions rarely come with it.</p>'+
-     '<p class="rise">Sometimes the information is incomplete, every option has advantages and disadvantages, or both outcomes involve trade-offs. Try both ways of approaching a decision like that.</p></div>'+
+     '<p class="rise">Sometimes the information is incomplete, and sometimes every option has advantages and disadvantages or both outcomes involve trade-offs. Try both ways of approaching a decision like that.</p></div>'+
      '<div class="ar rise"><div class="s26-seg" data-req="x" role="group" aria-label="2 ways to approach an important decision">'+WAYS.map(function(w,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+w+'</button>'}).join('')+'</div>'+
        '<div class="s26-pan" role="img" aria-label="What each approach looks like"><p class="none">Tap a way of approaching the decision.</p>'+
          '<div class="s26-st" data-s="0">'+
@@ -6524,7 +6526,7 @@ CALM.module({id:'s26',n:26,title:RES.titles[25],minutes:10,
      return '<div class="rz-lay st"><div class="hd">'+rail(2)+'<h2 class="rise">Adjust</h2>'+
      '<p class="lead rise">Consider what you know, what matters and what\'s realistically available, then choose a next step you can explain based on the information and priorities you have. Sometimes it\'s a final decision, and other times it\'s gathering essential information, asking for guidance or setting a deadline to decide.</p></div>'+
      '<div class="ar rise"><div class="s26-choose"><p class="k">What matters most to me</p><p class="v s26-pr"></p>'+
-       '<p class="k" style="margin-top:18px">Choose 1 of my options</p><div class="s26-ops" role="group" aria-label="My options">'+(ns.length?ns.map(function(n){return '<button type="button" data-n="'+n+'" aria-pressed="false"><i></i><span>'+esc(cap(oname(n)))+'</span></button>'}).join(''):'<p class="none">The options you name on the step before will appear here.</p>')+'</div>'+
+       '<p class="k" style="margin-top:18px">Choose 1 of my options</p><div class="s26-ops" role="group" aria-label="My options">'+(ns.length?ns.map(function(n){return '<button type="button" data-n="'+n+'" aria-pressed="false"><i></i><span>'+esc(cap(oname(n)))+'</span></button>'}).join(''):'<p class="none">The options you named in the last step will appear here.</p>')+'</div>'+
        '<div class="s26-sent"><p>Based on what I know and what matters most to me, my most reasonable next step is</p><p class="nx"></p></div></div></div>'+
      '<div class="bd rise">'+R.field('s26.next','My most reasonable next step is',uniq([g&&g.length<=90&&!R.symptom(g)?cap(g):''].concat(NEXT)),'A reasonable next step',{max:200})+
        '<p class="soft" style="margin-top:18px">When a decision involves complex medical, legal, financial or other specialized considerations, asking someone with the right qualifications for advice is a reasonable next step.</p></div></div>'},
@@ -6668,7 +6670,7 @@ function own3(sc,moved){var rl=restLabel(),st=S('s27.step'),go=S('s27.reconnect'
     goal:{o:go?1:.3},tGoal:{o:1,t:go||'Something that matters'}})}
 
 CALM.module({id:'s27',n:27,title:RES.titles[26],minutes:10,
-  takeaway:'Re-engagement doesn\'t have to happen all at once. I can recover, take a manageable step, and adjust as I move forward.',
+  takeaway:'Re-engagement doesn\'t have to happen all at once. I can recover, take a manageable step and adjust as I move forward.',
   carry:'Resilience doesn\'t mean immediately returning to your previous pace. Re-engagement can be gradual, and your approach can change as your capacity changes.',
   sources:[
     'Bonanno, G. A. (2004). Loss, trauma, and human resilience: Have we underestimated the human capacity to thrive after extremely aversive events? American Psychologist, 59(1), 20-28. https://doi.org/10.1037/0003-066X.59.1.20',
@@ -6682,7 +6684,7 @@ CALM.module({id:'s27',n:27,title:RES.titles[26],minutes:10,
   /* ---------- Learn: recovery and action aren't opposites (the doc's 4 examples, each drawn through the doorway) ---------- */
   {id:'together',stage:'Learn',cls:'top',hint:'Tap each of the 4 examples',
    html:'<div class="rz-lay"><div class="hd"><h2 class="rise">Recovery and action aren\'t opposites</h2>'+
-     '<p class="lead rise">Sometimes the hardest part of a challenging experience isn\'t the experience itself. It\'s figuring out how to move forward afterward, when you need a break but responsibilities are waiting, your energy or concentration hasn\'t fully returned, or you feel ready but aren\'t sure where to begin.</p>'+
+     '<p class="lead rise">Sometimes the hardest part of a challenging experience isn\'t the experience itself. It\'s figuring out how to move forward afterward, when you need a break but responsibilities are waiting, your energy or concentration hasn\'t fully returned or you feel ready but aren\'t sure where to begin.</p>'+
      '<p class="rise">You can take time to restore your capacity while also identifying what matters and considering how you want to move forward. The challenge is recognizing what\'s appropriate for the situation. Tap each example.</p></div>'+
      '<div class="ar rise">'+scene('Recovery','What matters')+
        '<div class="s27-rows" data-req="x" role="group" aria-label="4 examples" style="margin-top:14px">'+EX.map(function(e,i){return '<button type="button" data-i="'+i+'" aria-pressed="false" style="--c:'+['#6DCDB8','#407EC9','#F1B434','#8BD3E6'][i]+'"><i></i><b>'+e.t+'</b></button>'}).join('')+'</div></div>'+
@@ -6734,7 +6736,7 @@ CALM.module({id:'s27',n:27,title:RES.titles[26],minutes:10,
    enter:function(el,api){var bs=el.querySelectorAll('.s27-rows button'),cnt=el.querySelector('.s27-cnt'),on=arr(api.get('s27.restore',[]));
      var paint=function(){on=REC.map(function(r){return r.name}).filter(function(x){return on.indexOf(x)>-1});
        bs.forEach(function(b){var o=on.indexOf(b.dataset.v)>-1;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
-       cnt.textContent=on.length>=2?'2 chosen. Tap 1 again to change it.':'';
+       cnt.textContent=on.length>=2?'2 chosen. To change your choice, tap a chosen option to clear it first.':'';
        var list=[];REC.forEach(function(r){if(on.indexOf(r.name)>-1)list=list.concat(own(r.k),r.ex)});if(!on.length)list=later().concat(REC.map(function(r){return r.ex[0]}));
        sug(el,api,'s27.action',uniq(list.map(function(x){return cap(String(x).trim())})).slice(0,5))};
      bs.forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v,k=on.indexOf(v);if(k>-1)on.splice(k,1);else{if(on.length>=2)return;on.push(v);api.spark(b.querySelector('i'),{n:6,dist:30,colors:['#6DCDB8','#8BD3E6']})}
@@ -6779,7 +6781,7 @@ CALM.module({id:'s27',n:27,title:RES.titles[26],minutes:10,
      '<h3 class="s27-h3 rise">How I usually move forward</h3>'+
      '<p class="rise">Think about how you typically move forward after a challenging experience. Do any of these sound familiar?</p>'+
      '<div class="chips rise" data-chips="s27.usual" data-single style="margin-top:14px">'+USUAL.map(function(u){return '<button>'+u+'</button>'}).join('')+'</div>'+
-     '<div class="rise" style="margin-top:22px">'+R.field('s27.idea','1 idea I want to apply in my daily life',IDEA,'An adjustment I could make going forward',{max:200})+'</div>'+
+     '<div class="rise" style="margin-top:22px">'+R.field('s27.idea','1 idea I want to apply in my daily life',IDEA,'An idea I want to apply',{max:200})+'</div>'+
      '<p class="rz-sent rise" style="margin-top:22px"><b>Today\'s commitment:</b> I\'ll give myself permission to recognize what I need, restore my capacity where possible and take a realistic next step toward what matters.</p>'+
      R.challenge('The next time you\'re coming out of a demanding experience, ask yourself what you need right now: more recovery, a manageable action or additional support. Then take 1 realistic step toward what matters, and adjust your approach if your needs change.')+'</div>',
    enter:function(el,api){
@@ -6899,7 +6901,7 @@ var R=RES,esc=R.esc,low=R.low,cap=R.cap,vp=R.vp,uniq=R.uniq,arr=R.arr,G=function
 var ABIL=[['Regulate','Adjust your response to stress. Recognize when stress is building and identify an adjustment that may help. For example, you notice frustration increasing during a demanding conversation, so you pause, take a moment and decide how you want to continue.','Adjust your response to stress','#407EC9',['What signs of rising stress might you notice?','What could help you make an intentional adjustment before reacting?']],
  ['Reframe','Adapt your perspective. Examine what you know, identify assumptions and consider other reasonable interpretations. For example, you receive unexpected feedback and initially interpret it as a personal failure, then you separate the feedback itself from what you\'re assuming it means.','Adapt your perspective','#8BD3E6',['What assumptions might you be making about the colleague or the unexpected change?','What information would help you understand the situation more clearly?']],
  ['Recover','Restore your capacity. Recognize when the effects of a demanding experience are lingering and identify what would help you restore energy or balance. For example, after a difficult day, you recognize that you need time to unwind before taking on another demanding responsibility.','Restore your capacity','#6DCDB8',['How might your existing fatigue influence your ability to manage the situation?','What could help you restore some capacity during or after the demanding period?']],
- ['Respond','Choose intentional action. Identify what the situation requires and select an appropriate next step. For example, you clarify the most important priority, communicate what you can realistically manage and adjust your plan.','Choose intentional action','#F1B434',['What requires your attention first?','What is 1 reasonable next step?']]];
+ ['Respond','Choose intentional action. Identify what the situation requires and select an appropriate next step. For example, you clarify the most important priority, communicate what you can realistically manage and adjust your plan.','Choose intentional action','#F1B434',['What requires your attention first?','What\'s 1 reasonable next step?']]];
 /* LEARN: the doc's project example on the 4 lanes. a = ability index, x = moment (0 to 4). */
 var BASE=[{a:0,x:0,t:'Recognize rising frustration and make an adjustment before responding.'},
  {a:1,x:1,t:'Separate what you know from what you\'re assuming about the colleague\'s disagreement.'},
@@ -6915,8 +6917,8 @@ var DEM=[{q:'What changed unexpectedly?',lb:'Unexpected change',ans:'An unexpect
  {q:'What decision needs to be made?',lb:'A decision to make',ans:'You have limited time to make a decision.'},
  {q:'What pressure or fatigue are you already experiencing?',lb:'Pressure or fatigue',ans:'You\'re already feeling mentally and physically tired from the demands of the week.'}];
 var STEPS=[['Situation'],['Abilities'],['First action'],['Reassess']];
-var MAP=[['The overlapping challenges','s28.mapOverlap','Several demands at once'],['What I would need to recognize or regulate','s28.mapRegulate','A signal or an adjustment'],['An assumption or interpretation I might need to examine','s28.mapAssumption','An assumption'],
- ['What recovery or support might be useful','s28.mapSupport','Recovery or support'],['The most important next action','s28.mapNext','1 next action'],['What I would monitor or reassess','s28.mapMonitor','What I\'d keep an eye on']];
+var MAP=[['The overlapping challenges','s28.mapOverlap','Several demands at once'],['What I\'d need to recognize or regulate','s28.mapRegulate','A signal or an adjustment'],['An assumption or interpretation I might need to examine','s28.mapAssumption','An assumption'],
+ ['What recovery or support might be useful','s28.mapSupport','Recovery or support'],['The most important next action','s28.mapNext','1 next action'],['What I\'d monitor or reassess','s28.mapMonitor','What I\'d keep an eye on']];
 var FIRST=['Clarify the new project requirements','Take a moment before responding to the disagreement','Identify the most important deadline','Communicate that the original timeline may need to change','Ask someone for practical support'];
 var MON=['Whether my original plan still makes sense','Whether I need to adjust my perspective or communication','Whether additional recovery or support is needed'];
 var INS=['CALM isn\'t a checklist to complete','The important skill is recognizing what\'s useful at each point','Resilience isn\'t about finding 1 perfect response'];
@@ -7030,7 +7032,7 @@ CALM.module({id:'s28',n:28,title:RES.titles[27],minutes:10,
        ['What I\'m assuming about my colleague\'s disagreement','What I\'m assuming the unexpected change means'],
        uniq(recs().concat(['Time to unwind after the demanding period','Ask someone for practical support'])),
        ['The new project requirements','The most important deadline']];
-     var fk=[['s28.mapRegulate','What I would need to recognize or regulate','A signal, or an adjustment before reacting'],['s28.mapAssumption','An assumption or interpretation I might need to examine','An assumption'],['s28.mapSupport','What recovery or support might be useful','Recovery or support'],['s28.attention','What requires my attention first','What comes first']];
+     var fk=[['s28.mapRegulate','What I\'d need to recognize or regulate','A signal, or an adjustment before reacting'],['s28.mapAssumption','An assumption or interpretation I might need to examine','An assumption'],['s28.mapSupport','What recovery or support might be useful','Recovery or support'],['s28.attention','What requires my attention first','What comes first']];
      return '<div class="rz-lay"><div class="hd">'+rail(1)+'<h2 class="rise">Apply the CALM abilities</h2>'+
      '<p class="lead rise">Consider how each ability could help'+(o?' in your example':'')+'. Tap an ability to open it, and answer what\'s useful. You don\'t need to use every ability.</p></div>'+
      '<div class="ar rise"><div class="s28-ab" role="group" aria-label="The 4 CALM abilities">'+ABIL.map(function(a,i){return '<button type="button" data-i="'+i+'" style="--c:'+a[3]+'" aria-pressed="false"><b>'+a[0]+'</b><span>'+a[2]+'</span><u><i></i></u></button>'}).join('')+'</div></div>'+
@@ -7074,7 +7076,7 @@ CALM.module({id:'s28',n:28,title:RES.titles[27],minutes:10,
      '<div class="ar rise"><div class="s28-sw" data-req="x" role="group" aria-label="Before or after your first step"><button type="button" data-v="0" aria-pressed="false">Before your first step</button><button type="button" data-v="1" aria-pressed="false">After your first step</button></div>'+
        cross('s28b',false)+'<p class="s28-cap s28-rc" aria-live="polite"></p></div>'+
      '<div class="bd rise"><p>Ask yourself:</p><div class="rz-qs"><p>Does my original plan still make sense?</p><p>Do I need to adjust my perspective or communication?</p><p>Is additional recovery or support needed?</p><p>What should my next step be?</p></div>'+
-       '<div style="margin-top:22px">'+R.field('s28.mapMonitor','What I would monitor or reassess',MON,'What I\'d keep an eye on',{max:200})+'</div>'+
+       '<div style="margin-top:22px">'+R.field('s28.mapMonitor','What I\'d monitor or reassess',MON,'What I\'d keep an eye on',{max:200})+'</div>'+
        '<p class="dim" style="margin-top:18px">Some circumstances need outside support, a boundary or changes beyond your control. If distress or difficulty functioning is persistent, severe or concerning, speaking with a qualified professional may help.</p>'+key()+'</div></div>'},
    enter:function(el,api){var sw=el.querySelector('.s28-sw'),bs=sw.querySelectorAll('button'),x=el.querySelector('.s28-x'),rc=el.querySelector('.s28-rc'),lb0=x.querySelector('.c0'),lb3=x.querySelector('.c3'),o=own(),seen=!!api.get('s28.after');
      lightCross(el,[0,1,2,3]);
@@ -7401,7 +7403,7 @@ function draft(){var c=clause(S('s29.planSit'))||sits()[0]||'',n=S('s29.ifNotice
 /* the challenge playback and tomorrow's follow-up */
 function setApply(api){var n=S('s29.ifNotice');n=ok(n)?low(plain(n)):'';var ab=S('s29.ability');if(NAMES.indexOf(ab)<0)ab='';var a=sent(S('s29.action'));
   api.set('s29.mine',a.replace(/\.$/,''));
-  api.set('s29.apply','When a challenge comes up'+(n?' (what I\'ll notice: '+n+')':'')+', draw on '+(ab?ab+' and the other skills I\'ve practiced':'the skills I\'ve practiced')+' and adjust as circumstances change.'+(a?' Try this: '+a:''))}
+  api.set('s29.apply','When a challenge comes up'+(n?' (what I\'ll notice: '+n+')':'')+', draw on '+(ab?ab+' and the other skills I\'ve practiced, and':'the skills I\'ve practiced and')+' adjust as circumstances change.'+(a?' Try this: '+a:''))}
 
 CALM.module({id:'s29',n:29,title:RES.titles[28],minutes:10,
   takeaway:'Resilience isn\'t about having every answer. It\'s about recognizing what a situation requires, knowing what options are available and choosing how to move forward.',
@@ -7441,7 +7443,7 @@ CALM.module({id:'s29',n:29,title:RES.titles[28],minutes:10,
        '<p class="s29-note" aria-live="polite"></p></div></div>'+
      '<div class="bd rise"><div class="s29-src" data-req="x" role="group" aria-label="The example, 1 line for each ability">'+ABIL.map(function(a,i){return '<button type="button" data-i="'+i+'" style="--c:'+a.c+'" aria-pressed="false"><i></i><b>'+a.n+'</b><span>'+a.ex+'</span></button>'}).join('')+'</div>'+
        '<button type="button" class="s29-again" hidden>Try a different order</button>'+
-       '<p class="soft" data-beat="1" style="margin-top:22px">The goal isn\'t to follow a script. It\'s to recognize your options and use the ones that fit. Today, you\'ll bring those skills together into your own Personal Resilience Strategy, a simple strategy that connects your personal patterns with the CALM abilities. '+R.preview(STEPNAMES)+'</p></div></div>',
+       '<p class="soft" data-beat="1" style="margin-top:22px">The goal isn\'t to follow a script. It\'s to recognize your options and use the ones that fit. You\'ll now bring those skills together into your own Personal Resilience Strategy, a simple strategy that connects your personal patterns with the CALM abilities. '+R.preview(STEPNAMES)+'</p></div></div>',
    enter:function(el,api){var box=el.querySelector('.s29-src'),bs=box.querySelectorAll('button'),sl=el.querySelectorAll('.s29-path .sl'),note=el.querySelector('.s29-note'),again=el.querySelector('.s29-again'),order=idx(api.get('s29.order',[])),done=!!api.get('s29.orderDone');
      var paint=function(anim){sl.forEach(function(s,j){var i=order[j],a=ABIL[i];s.classList.toggle('on',i!=null);s.style.setProperty('--c',a?a.c:'');s.querySelector('b').textContent=a?a.n:(j===order.length?'Tap an ability':'');s.querySelector('span').textContent=a?a.ex:'';
          if(anim===j){s.classList.remove('in');void s.offsetWidth;s.classList.add('in')}});
@@ -7467,7 +7469,7 @@ CALM.module({id:'s29',n:29,title:RES.titles[28],minutes:10,
        [1,2,3].map(function(i){return '<div class="r" data-r="sit'+i+'" style="--c:#F1B434;--w:'+[100,84,68][i-1]+'%"><i></i><span></span></div>'}).join('')+
        '<p class="k gap">The signals I tend to notice</p><div class="r" data-r="physical" style="--c:#8BD3E6;--w:58%"><i></i><span></span></div><div class="r" data-r="signalTyped" style="--c:#6DCDB8;--w:76%"><i></i><span></span></div></div></div>'+
      '<div class="bd rise"><div class="s29-sits" role="group" aria-label="Situations that commonly challenge me">'+[1,2,3].map(function(i){
-       return '<div class="s29-sit" data-i="'+i+'"><i></i><label for="s29s'+i+'">When</label><input type="text" id="s29s'+i+'" data-save="s29.sit'+i+'" maxlength="120" placeholder="'+['A situation','Another situation','A 3rd, if there is 1'][i-1]+'"></div>'}).join('')+'</div>'+
+       return '<div class="s29-sit" data-i="'+i+'"><i></i><label for="s29s'+i+'">When</label><input type="text" id="s29s'+i+'" data-save="s29.sit'+i+'" maxlength="120" placeholder="'+['A situation','Another situation','A 3rd situation (optional)'][i-1]+'"></div>'}).join('')+'</div>'+
      '<div class="chips s29-sb" role="group" aria-label="Suggestions">'+sug.map(function(x){return '<button type="button" data-v="'+esc(x)+'" aria-pressed="false">'+esc(cap(x))+'</button>'}).join('')+'</div>'+
      '<p class="dim" style="margin-top:14px">Choose everyday situations rather than highly personal ones. You can write your answers or simply think them through.</p>'+
      '<p class="lead s29-sub">For each situation, consider the signals you tend to notice.</p>'+
@@ -7579,7 +7581,7 @@ CALM.module({id:'s29',n:29,title:RES.titles[28],minutes:10,
      '<div class="s29-rev rise">'+REV.map(function(q,i){return '<button type="button" data-i="'+i+'" aria-expanded="false"><i></i><span>'+q+'</span></button><div class="s29-ans" data-i="'+i+'" hidden></div>'}).join('')+'</div>'+
      '<p class="lead rise" style="margin-top:26px">What\'s 1 change I could make to the way I approach challenging situations based on what I\'ve learned throughout Resilience?</p>'+
      '<div class="rise" style="margin-top:14px">'+R.field('s29.adjust','Write down 1 adjustment you want to carry forward.',uniq(adj.concat(ADJFALL)).slice(0,5),'1 adjustment',{max:200})+'</div>'+
-     R.keep('plan')+
+     R.keep('strategy')+
      '<p class="dim rise" style="margin-top:16px">This strategy is a personal planning exercise, not an assessment or a clinical intervention.</p>'+
      R.challenge(COMMIT).replace('Real-world challenge','Today\'s commitment')+'</div>'},
    enter:function(el,api){
@@ -7813,7 +7815,7 @@ function sit29(){return arr(G('s29.sit',[])).filter(function(x){return typeof x=
 
 /* the path: o.tap makes each row a button (Learn) */
 function path(o){o=o||{};var tag=o.tap?'button':'div';
-  return '<div class="s30-path"'+(o.tap?' data-req="x" role="group" aria-label="The 4 abilities"':' role="img" aria-label="The 30 days as 4 phases, Regulate, Reframe, Recover and Respond, each continuing past Day 30 as its own line going forward. A line is lit for each ability you\'ve chosen something to keep for, and a mark across the lines stands for your situation once you\'ve chosen 1."')+'>'+
+  return '<div class="s30-path"'+(o.tap?' data-req="x" role="group" aria-label="The 4 abilities"':' role="img" aria-label="The 30 days as 4 phases, Regulate, Reframe, Recover and Respond, each continuing past Day 30 as its own line going forward. A line is lit for each ability you\'ve chosen something to keep for, and a mark across the lines stands for the situation you choose."')+'>'+
     ABIL.map(function(a,i){var x=a.s/30*58,w=a.d/30*58-1,e=x+w;
       return '<'+tag+(o.tap?' type="button" aria-pressed="false" aria-label="'+a.name+': '+low(a.sub)+'"':'')+' class="ln" data-i="'+i+'" style="--c:'+a.c+';--x:'+x.toFixed(2)+'%;--w:'+w.toFixed(2)+'%;--tl:'+(e+1.2).toFixed(2)+'%;--tw:'+(59.6-e).toFixed(2)+'%">'+
         '<b class="nm">'+a.name+'</b><span class="tk"><i class="ph"></i><i class="tr"></i><i class="fw"></i><i class="dt" style="--k:'+i+'"></i></span></'+tag+'>'}).join('')+
@@ -7961,7 +7963,7 @@ CALM.module({id:'s30',n:30,title:RES.titles[29],minutes:10,doneTitle:'Phase 4 co
    get html(){var st=S('s29.statement');
      var useful=chip([st],240).concat(chip(ABIL.map(function(a){return S('s30.'+a.k)}).concat([S('s7.try'),S('s14.cQuestion'),S('s21.activity')])).slice(0,4));
      return '<div class="rz-lay st"><div class="hd">'+rail(3)+'<h2 class="rise">Establish my ongoing practice</h2>'+
-     '<p class="lead rise">Choose a realistic way to stay connected to your resilience skills. You don\'t need a complicated schedule, so choose something you can realistically maintain.</p>'+
+     '<p class="lead rise">Choose a realistic way to stay connected to your resilience skills. You don\'t need a complicated schedule, just something you can realistically maintain.</p>'+
      '<p class="dim rise">Everyone has a different amount of control over their circumstances and schedule, so choose what fits yours.</p></div>'+
      '<div class="ar rise rz-hidem"><div class="s30-side">'+tl()+'<div class="s30-pp s30-live" aria-live="polite">'+LIVE.map(function(r){return '<div data-k="'+r[1]+'"><p class="k">'+r[0]+'</p><p class="v none"></p></div>'}).join('')+'</div></div></div>'+
      '<div class="bd rise"><div class="s30-ways">'+R.field('s30.how','How I\'ll continue reflecting and practicing',WAYS,'Or write my own',{max:200})+'</div>'+
@@ -7991,7 +7993,7 @@ CALM.module({id:'s30',n:30,title:RES.titles[29],minutes:10,doneTitle:'Phase 4 co
        '<section class="s30-sec"><h3>Where you started and where you are now</h3>'+
          '<p class="soft">Think about the difference between where you started and where you are now. Perhaps you recognize stress earlier, or you\'ve become more aware of your thinking patterns. Maybe you\'ve identified recovery activities that help you or become more comfortable asking for support.</p>'+
          '<p class="soft" style="margin-top:12px">Progress doesn\'t have to mean that difficult experiences disappear. Sometimes it means recognizing what\'s happening sooner, having more options available or making a different choice than you might have made previously.</p>'+
-         (tn?'<div class="s30-tn"><p style="--c:#407EC9"><span>On Day 7, 1 adjustment you planned to try was <b>'+esc(low(plainEnd(then)))+'</b>.</span></p><p style="--c:#F1B434"><span>Today, 1 action you chose is <b>'+esc(low(plainEnd(now)))+'</b>.</span></p></div>':'')+
+         (tn?'<div class="s30-tn"><p style="--c:#407EC9"><span>On Day 7, an adjustment you planned to try was <b>'+esc(low(plainEnd(then)))+'</b>.</span></p><p style="--c:#F1B434"><span>Today, the action you chose is <b>'+esc(low(plainEnd(now)))+'</b>.</span></p></div>':'')+
        '</section>'+
        '<section class="s30-sec s30-new">'+R.field('s30.lesson','What\'s the most important lesson from Resilience that I want to carry into the next chapter of my life?',lessonSug,'1 sentence I want to remember',{max:240})+
          '<p class="dim" style="margin-top:10px">Write down 1 sentence that captures what you want to remember, or simply think about it.</p></section>'+

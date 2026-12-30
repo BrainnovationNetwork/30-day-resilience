@@ -739,6 +739,31 @@ window.CALM={module:function(m){mods.push(m)},get:function(k,f){return get(k,f)}
 <script>
 /* CALM 30 Day Resilience: shared config and the daily frame. */
 (function(){
+/* Guided audio suggestions. The tracks live as resources inside the journey, so each suggestion names the track and points to the journey's Resources.
+   AUDIO_URL: the journey's Resources page. Leave it empty until it's known; the suggestion then says where to find the track without a link. */
+var AUDIO_URL='https://brainnovationnetwork.com/calm-journey-resources/';
+var TRACKS={'A Pause in Amplified Moments':[5,'audio'],'Body Anchor and Mountain Meditation':[7,'audio'],'Deep Rest and Re-entry':[15,'audio'],'Focus':[6,'audio'],
+ 'From Stuck to Started':[11,'audio'],'Grounding Reset Between Demands':[4,'audio'],'Havening':[6,'audio'],'NSDR Release':[11,'video'],'Notice the Win':[10,'audio'],
+ 'Orient to the Present':[7,'audio'],'Re-engage Your Brain':[11,'audio'],'Reconnect With What Matters':[10,'video'],'Settle Before the Next Step':[6,'audio'],
+ 'Settle the Mind':[11,'audio'],'Energize':[4,'audio'],'Neuronic Glow':[9,'audio']};
+var aust=document.createElement('style');aust.textContent=`
+.au{display:flex;gap:18px;align-items:center;max-width:600px;margin-top:26px;padding:18px 20px;background:#14294c;border-radius:4px}
+.au-w{display:flex;align-items:flex-end;gap:4px;height:34px;flex:none}
+.au-w i{display:block;width:5px;border-radius:99px;background:linear-gradient(0deg,#407EC9,#8BD3E6)}
+.au-w i:nth-child(1){height:40%}.au-w i:nth-child(2){height:75%}.au-w i:nth-child(3){height:100%;background:linear-gradient(0deg,#6DCDB8,#bfeadf)}.au-w i:nth-child(4){height:60%}.au-w i:nth-child(5){height:30%}
+.au p{margin:0;font-size:17px;line-height:1.5;color:var(--ink2,rgba(255,255,255,.82))}
+.au p b{color:#fff;font-weight:500;white-space:nowrap}
+.au p+p{margin-top:6px}
+.au a{color:#8BD3E6;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.au a:focus-visible{outline:2px solid #8BD3E6;outline-offset:3px}
+`;document.head.appendChild(aust);
+function auName(t,k){var x=TRACKS[t]||[0,'audio'];return '<b>'+t+'</b> ('+x[0]+' minutes'+(k&&x[1]==='video'?', video':'')+')'}
+function audioBlock(list){if(!list||!list.length)return '';
+  var kind=list.every(function(t){return (TRACKS[t]||[])[1]==='video'})?'guided video':'guided practice';
+  var one=list.length===1?'If you\'d like a '+kind+', '+auName(list[0],false)+' fits today.':'If you\'d like a guided practice, '+auName(list[0],true)+' and '+auName(list[1],true)+' both fit today.';
+  var where=AUDIO_URL?'<a href="'+AUDIO_URL+'" target="_blank" rel="noopener">Open the CALM journey resources</a>':(list.length===1?'You\'ll find it':'You\'ll find them')+' under Resources in this journey.';
+  return '<div class="au rise"><span class="au-w" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><p>'+one+'</p><p>'+where+'</p></div></div>'}
+var AUDIO={1:['Grounding Reset Between Demands'],2:['A Pause in Amplified Moments'],3:['Focus'],4:['Settle Before the Next Step'],5:['Body Anchor and Mountain Meditation'],6:['Orient to the Present'],7:['Notice the Win'],8:['Settle the Mind'],10:['Havening'],12:['Reconnect With What Matters'],14:['Notice the Win'],15:['Neuronic Glow'],16:['NSDR Release'],17:['Settle the Mind'],18:['Deep Rest and Re-entry'],19:['Grounding Reset Between Demands'],21:['Notice the Win'],22:['Settle Before the Next Step'],23:['A Pause in Amplified Moments'],24:['Havening'],25:['Reconnect With What Matters'],26:['From Stuck to Started'],27:['Re-engage Your Brain','Energize'],28:['Grounding Reset Between Demands'],29:['Notice the Win'],30:['Reconnect With What Matters']};
 var KEY='bn.calm.resilience.v1',PKEY='bn.calm.practice.v1',RKEY='bn.calm.reset.v1';
 var TITLES=['Recognizing when stress is building','Working with rising stress','Shifting your attention under pressure','Finding flexibility in your response','Regulating when things don\'t go as planned','Staying present during challenging moments','My regulation flexibility plan',
  'Recognizing my thinking patterns under stress','Separating facts from assumptions','Working with uncertainty','Challenging unhelpful interpretations','Shifting perspective when frustrated','Learning from setbacks','My perspective flexibility plan',
@@ -895,7 +920,7 @@ window.RES={anchor:ANCHOR,
     return [{id:'reflect',stage:'Check out',
       html:'<div class="txt"><h2 class="rise">Before you go</h2><p class="lead rise">Take a final moment to reflect. Write as much or as little as you like, or simply think about each question.</p>'+
         '<div class="rise rz-deck" style="max-width:640px;margin-top:16px" data-deck>'+REFLECT[n-1].map(function(q,i){return '<div class="card"><h3>'+q+'</h3><textarea data-save="s'+n+'.reflect'+(i?i+1:'')+'" data-note placeholder="A line or 2 is plenty. You can also leave this blank." aria-label="'+esc(q)+'"></textarea></div>'}).join('')+'</div>'+
-        '<div class="ps-take rise" style="margin-top:22px"></div></div>',
+        '<div class="ps-take rise" style="margin-top:22px"></div>'+audioBlock(AUDIO[n])+'</div>',
       enter:function(el,api){var a=api.get('s'+n+'.apply');if(a)el.querySelector('.ps-take').innerHTML='<p class="soft">'+(LABEL[n]||(n===7||n===14||n===21||n===29||n===30?'Your challenge for the week ahead:':'Your challenge for the next 24 hours:'))+'</p><p class="rs-say">'+esc(a)+'</p>'}},
      {id:'out',stage:'Check out',hint:'Choose 1 to 5',go:'Finish day',
       html:'<div class="txt"><h2 class="rise">After today\'s practice</h2><p class="lead rise">What\'s your current state now?</p>'+

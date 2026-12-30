@@ -758,12 +758,13 @@ var aust=document.createElement('style');aust.textContent=`
 .au a:focus-visible{outline:2px solid #8BD3E6;outline-offset:3px}
 `;document.head.appendChild(aust);
 function auName(t,k){var x=TRACKS[t]||[0,'audio'];return '<b>'+t+'</b> ('+x[0]+' minutes'+(k&&x[1]==='video'?', video':'')+')'}
+function auSlug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function audioBlock(list){if(!list||!list.length)return '';
   var kind=list.every(function(t){return (TRACKS[t]||[])[1]==='video'})?'guided video':'guided practice';
   var one=list.length===1?'If you\'d like a '+kind+', '+auName(list[0],false)+' fits today.':'If you\'d like a guided practice, '+auName(list[0],true)+' and '+auName(list[1],true)+' both fit today.';
-  var where=AUDIO_URL?'<a href="'+AUDIO_URL+'" target="_blank" rel="noopener">Open the CALM journey resources</a>':(list.length===1?'You\'ll find it':'You\'ll find them')+' under Resources in this journey.';
+  var where=AUDIO_URL?list.map(function(t){return '<a href="'+AUDIO_URL+'#'+auSlug(t)+'" target="_blank" rel="noopener">'+((TRACKS[t]||[])[1]==='video'?'Watch ':'Listen to ')+t+'</a>'}).join('<br>'):(list.length===1?'You\'ll find it':'You\'ll find them')+' under Resources in this journey.';
   return '<div class="au rise"><span class="au-w" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><p>'+one+'</p><p>'+where+'</p></div></div>'}
-var AUDIO={1:['Grounding Reset Between Demands'],2:['A Pause in Amplified Moments'],3:['Focus'],4:['Settle Before the Next Step'],5:['Body Anchor and Mountain Meditation'],6:['Orient to the Present'],7:['Notice the Win'],8:['Settle the Mind'],10:['Havening'],12:['Reconnect With What Matters'],14:['Notice the Win'],15:['Neuronic Glow'],16:['NSDR Release'],17:['Settle the Mind'],18:['Deep Rest and Re-entry'],19:['Grounding Reset Between Demands'],21:['Notice the Win'],22:['Settle Before the Next Step'],23:['A Pause in Amplified Moments'],24:['Havening'],25:['Reconnect With What Matters'],26:['From Stuck to Started'],27:['Re-engage Your Brain','Energize'],28:['Grounding Reset Between Demands'],29:['Notice the Win'],30:['Reconnect With What Matters']};
+var AUDIO={5:['Deep Rest and Re-entry'],13:['Re-engage Your Brain'],15:['Deep Rest and Re-entry'],18:['Deep Rest and Re-entry'],19:['Re-engage Your Brain'],26:['Re-engage Your Brain'],27:['Deep Rest and Re-entry','Re-engage Your Brain']};
 var KEY='bn.calm.resilience.v1',PKEY='bn.calm.practice.v1',RKEY='bn.calm.reset.v1';
 var TITLES=['Recognizing when stress is building','Working with rising stress','Shifting your attention under pressure','Finding flexibility in your response','Regulating when things don\'t go as planned','Staying present during challenging moments','My regulation flexibility plan',
  'Recognizing my thinking patterns under stress','Separating facts from assumptions','Working with uncertainty','Challenging unhelpful interpretations','Shifting perspective when frustrated','Learning from setbacks','My perspective flexibility plan',
